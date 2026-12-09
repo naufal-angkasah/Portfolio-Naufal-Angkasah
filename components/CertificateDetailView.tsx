@@ -11,9 +11,12 @@ import {
   ShieldCheck,
   ArrowRight,
   Sparkles,
+  Globe,
 } from "lucide-react";
-import type { Certificate } from "@/data/certificates";
+import type { Certificate, CertificateTag } from "@/data/certificates";
 import { getPreviewImage } from "@/data/certificates";
+import { getLocalizedCertificate } from "@/data/certificates.en";
+import { useLanguage } from "@/context/LanguageContext";
 
 type Props = {
   cert: Certificate;
@@ -22,8 +25,21 @@ type Props = {
 };
 
 export default function CertificateDetailView({ cert, prevCert, nextCert }: Props) {
+  const { language, toggleLanguage } = useLanguage();
+  const localized = getLocalizedCertificate(cert, language);
+  const localizedPrev = prevCert ? getLocalizedCertificate(prevCert, language) : undefined;
+  const localizedNext = nextCert ? getLocalizedCertificate(nextCert, language) : undefined;
+
   const previewUrl = getPreviewImage(cert);
   const rawFileUrl = `/certificates/${cert.file}`;
+
+  const getTagLabel = (tag: CertificateTag) => {
+    if (tag === "All") return language === "id" ? "Semua" : "All";
+    if (tag === "Organization") return language === "id" ? "Organisasi" : "Organization";
+    if (tag === "Career") return language === "id" ? "Karir" : "Career";
+    if (tag === "Programming") return language === "id" ? "Pemrograman" : "Programming";
+    return tag;
+  };
 
   return (
     <div className="relative isolate min-h-screen overflow-hidden text-slate-100 selection:bg-cyan-500/30">
@@ -39,10 +55,18 @@ export default function CertificateDetailView({ cert, prevCert, nextCert }: Prop
             className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-sky-200 transition-all hover:border-cyan-400/50 hover:bg-cyan-500/15 hover:text-white"
           >
             <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" />
-            <span>Kembali ke Sertifikat</span>
+            <span>{language === "id" ? "Kembali ke Sertifikat" : "Back to Certificates"}</span>
           </Link>
 
           <div className="flex items-center gap-2.5">
+            <button
+              onClick={toggleLanguage}
+              className="inline-flex items-center gap-2 rounded-full border border-cyan-400/40 bg-cyan-950/70 px-3.5 py-2 text-xs font-extrabold text-cyan-200 shadow-[0_4px_15px_rgba(0,0,0,0.3)] backdrop-blur-md transition hover:scale-105 hover:bg-cyan-500/20 active:scale-95"
+              title="Switch Language / Ganti Bahasa"
+            >
+              <Globe size={14} className="text-cyan-300 animate-pulse" />
+              <span>{language === "id" ? "ID 🇮🇩" : "EN 🇬🇧"}</span>
+            </button>
             {cert.verifyUrl && (
               <a
                 href={cert.verifyUrl}
@@ -51,7 +75,7 @@ export default function CertificateDetailView({ cert, prevCert, nextCert }: Prop
                 className="hidden items-center gap-2 rounded-full border border-cyan-400/40 bg-cyan-500/20 px-4 py-2 text-xs font-bold text-cyan-200 shadow-[0_0_20px_rgba(34,211,238,0.2)] transition-all hover:bg-cyan-500/30 hover:text-white sm:inline-flex"
               >
                 <ShieldCheck size={14} />
-                <span>Verifikasi Online</span>
+                <span>{language === "id" ? "Verifikasi Online" : "Verify Online"}</span>
               </a>
             )}
             <a
@@ -61,7 +85,15 @@ export default function CertificateDetailView({ cert, prevCert, nextCert }: Prop
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white transition-all hover:bg-white/20"
             >
               <FileText size={14} />
-              <span>{cert.type === "pdf" ? "Buka PDF" : "Lihat Gambar"}</span>
+              <span>
+                {language === "id"
+                  ? cert.type === "pdf"
+                    ? "Buka PDF"
+                    : "Lihat Gambar"
+                  : cert.type === "pdf"
+                    ? "Open PDF"
+                    : "View Image"}
+              </span>
               <ExternalLink size={12} />
             </a>
           </div>
@@ -79,18 +111,18 @@ export default function CertificateDetailView({ cert, prevCert, nextCert }: Prop
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-1 text-xs font-bold text-emerald-200">
               <Calendar size={13} />
-              Tahun {cert.date}
+              {language === "id" ? `Tahun ${cert.date}` : `Year ${cert.date}`}
             </span>
             {cert.type === "pdf" && (
               <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/30 bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-200">
                 <FileText size={12} />
-                Dokumen PDF Resmi
+                {language === "id" ? "Dokumen PDF Resmi" : "Official PDF Document"}
               </span>
             )}
           </div>
 
           <h1 className="text-3xl font-black leading-tight text-white md:text-5xl">
-            {cert.title}
+            {localized.title}
           </h1>
         </div>
 
@@ -99,7 +131,7 @@ export default function CertificateDetailView({ cert, prevCert, nextCert }: Prop
           <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[2rem] bg-slate-950/90 shadow-2xl">
             <Image
               src={previewUrl}
-              alt={cert.title}
+              alt={localized.title}
               fill
               priority
               className="object-contain p-2 md:p-4"
@@ -110,7 +142,9 @@ export default function CertificateDetailView({ cert, prevCert, nextCert }: Prop
           {/* Bottom Bar on Document */}
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-2">
             <p className="text-xs text-sky-100/60">
-              Pratinjau dokumen resolusi tinggi • Sumber resmi terverifikasi
+              {language === "id"
+                ? "Pratinjau dokumen resolusi tinggi • Sumber resmi terverifikasi"
+                : "High-resolution document preview • Verified official source"}
             </p>
             <a
               href={rawFileUrl}
@@ -118,7 +152,11 @@ export default function CertificateDetailView({ cert, prevCert, nextCert }: Prop
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-300 hover:text-cyan-200"
             >
-              <span>Unduh / Buka Dokumen Asli</span>
+              <span>
+                {language === "id"
+                  ? "Unduh / Buka Dokumen Asli"
+                  : "Download / Open Original Document"}
+              </span>
               <ExternalLink size={13} />
             </a>
           </div>
@@ -128,21 +166,27 @@ export default function CertificateDetailView({ cert, prevCert, nextCert }: Prop
         <div className="clay-panel mb-12 rounded-[2.5rem] border border-white/10 p-6 md:p-10">
           <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-cyan-300">
             <Sparkles size={16} />
-            <span>Keterangan & Kompetensi</span>
+            <span>
+              {language === "id"
+                ? "Keterangan & Kompetensi"
+                : "Credential & Competencies"}
+            </span>
           </div>
 
           <h2 className="mt-3 text-2xl font-black text-white">
-            Deskripsi Pencapaian
+            {language === "id" ? "Deskripsi Pencapaian" : "Achievement Description"}
           </h2>
 
           <p className="mt-4 text-base leading-relaxed text-sky-100/80 md:text-lg">
-            {cert.desc}
+            {localized.desc}
           </p>
 
           {/* Tags */}
           <div className="mt-8 border-t border-white/10 pt-6">
             <span className="block text-xs font-bold uppercase tracking-wider text-sky-100/50">
-              Kategori & Bidang Keahlian
+              {language === "id"
+                ? "Kategori & Bidang Keahlian"
+                : "Categories & Skill Domains"}
             </span>
             <div className="mt-3 flex flex-wrap gap-2">
               {cert.tags.map((tag) => (
@@ -150,7 +194,7 @@ export default function CertificateDetailView({ cert, prevCert, nextCert }: Prop
                   key={tag}
                   className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-bold text-sky-200"
                 >
-                  {tag}
+                  {getTagLabel(tag)}
                 </span>
               ))}
             </div>
@@ -162,9 +206,15 @@ export default function CertificateDetailView({ cert, prevCert, nextCert }: Prop
               <div className="flex items-center gap-3">
                 <ShieldCheck size={28} className="text-cyan-300 flex-shrink-0" />
                 <div>
-                  <p className="text-sm font-bold text-white">Kredensial Digital Terverifikasi</p>
+                  <p className="text-sm font-bold text-white">
+                    {language === "id"
+                      ? "Kredensial Digital Terverifikasi"
+                      : "Verified Digital Credential"}
+                  </p>
                   <p className="text-xs text-sky-100/60">
-                    Sertifikat ini memiliki verifikasi online resmi dari lembaga penerbit.
+                    {language === "id"
+                      ? "Sertifikat ini memiliki verifikasi online resmi dari lembaga penerbit."
+                      : "This certificate includes official online verification from the issuing organization."}
                   </p>
                 </div>
               </div>
@@ -174,7 +224,7 @@ export default function CertificateDetailView({ cert, prevCert, nextCert }: Prop
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-cyan-400/50 bg-cyan-500/25 px-5 py-2.5 text-xs font-black text-white shadow-[0_0_20px_rgba(34,211,238,0.25)] transition-all hover:bg-cyan-500/40 flex-shrink-0"
               >
-                <span>Periksa Keaslian</span>
+                <span>{language === "id" ? "Periksa Keaslian" : "Verify Authenticity"}</span>
                 <ExternalLink size={13} />
               </a>
             </div>
@@ -183,27 +233,31 @@ export default function CertificateDetailView({ cert, prevCert, nextCert }: Prop
 
         {/* Next / Previous Certificate Navigation */}
         <nav className="flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          {prevCert ? (
+          {localizedPrev ? (
             <Link
-              href={`/certificates/${prevCert.slug}`}
+              href={`/certificates/${localizedPrev.slug}`}
               className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 transition-all hover:border-cyan-400/40 hover:bg-white/10"
             >
               <ArrowLeft size={20} className="text-cyan-300 transition-transform group-hover:-translate-x-1" />
               <div>
-                <span className="block text-[0.7rem] uppercase tracking-wider text-sky-100/50">Sertifikat Sebelumnya</span>
-                <span className="text-sm font-bold text-white">{prevCert.title}</span>
+                <span className="block text-[0.7rem] uppercase tracking-wider text-sky-100/50">
+                  {language === "id" ? "Sertifikat Sebelumnya" : "Previous Certificate"}
+                </span>
+                <span className="text-sm font-bold text-white">{localizedPrev.title}</span>
               </div>
             </Link>
           ) : <div />}
 
-          {nextCert ? (
+          {localizedNext ? (
             <Link
-              href={`/certificates/${nextCert.slug}`}
+              href={`/certificates/${localizedNext.slug}`}
               className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 text-right transition-all hover:border-cyan-400/40 hover:bg-white/10 sm:ml-auto"
             >
               <div>
-                <span className="block text-[0.7rem] uppercase tracking-wider text-sky-100/50">Sertifikat Selanjutnya</span>
-                <span className="text-sm font-bold text-white">{nextCert.title}</span>
+                <span className="block text-[0.7rem] uppercase tracking-wider text-sky-100/50">
+                  {language === "id" ? "Sertifikat Selanjutnya" : "Next Certificate"}
+                </span>
+                <span className="text-sm font-bold text-white">{localizedNext.title}</span>
               </div>
               <ArrowRight size={20} className="text-cyan-300 transition-transform group-hover:translate-x-1" />
             </Link>

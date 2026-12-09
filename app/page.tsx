@@ -15,7 +15,6 @@ import HowIWorkSection from "@/components/HowIWorkSection";
 import OceanDivider from "@/components/OceanDivider";
 import OceanDepthHUD from "@/components/OceanDepthHUD";
 
-import { LanguageProvider } from "@/context/LanguageContext";
 import { ReadyProvider } from "@/context/ReadyContext";
 
 const DeepOceanSequence = dynamic(() => import("@/components/DeepOceanSequence"), { ssr: false });
@@ -25,8 +24,7 @@ const NeuralBackground = dynamic(() => import("@/components/ui/flow-field-backgr
 export default function HomePage() {
   return (
     <ReadyProvider>
-      <LanguageProvider>
-        <main className="relative isolate min-h-screen overflow-hidden text-slate-100">
+      <main className="relative isolate min-h-screen overflow-hidden text-slate-100">
           {/* Loading Screen */}
           <LoadingScreen />
 
@@ -87,7 +85,6 @@ export default function HomePage() {
 
           <Footer />
         </main>
-      </LanguageProvider>
     </ReadyProvider>
   );
 }

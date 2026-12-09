@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ExternalLink, Eye, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projects, categories, type Project } from "@/data/projects";
+import { getLocalizedProject } from "@/data/projects.en";
 import { useLanguage } from "@/context/LanguageContext";
 
 // ════ Project Card Component with Viewport-Aware Hover-Paused Slideshow ════
@@ -22,6 +23,7 @@ function ProjectCard({
   const [isHovered, setIsHovered] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const cardRef = useRef<HTMLElement>(null);
+  const localized = getLocalizedProject(project, language);
 
   const images =
     project.screenshots && project.screenshots.length > 0
@@ -73,7 +75,7 @@ function ProjectCard({
               <div className="absolute inset-0 h-full w-full">
                 <Image
                   src={images[activeIdx]}
-                  alt={`${project.title} — Slide ${activeIdx + 1}`}
+                  alt={`${localized.title} — Slide ${activeIdx + 1}`}
                   fill
                   priority={index < 4}
                   loading={index < 6 ? "eager" : "lazy"}
@@ -154,11 +156,11 @@ function ProjectCard({
           </div>
 
           <h3 className="text-xl font-black text-white transition-colors group-hover:text-cyan-200">
-            {project.title}
+            {localized.title}
           </h3>
 
           <p className="mt-3 min-h-14 text-sm leading-7 text-sky-100/68">
-            {project.desc}
+            {localized.desc}
           </p>
 
           <div className="mt-5 flex flex-wrap gap-2">
@@ -183,7 +185,9 @@ function ProjectCard({
               {language === "id" ? "Lihat Detail Halaman" : "View Project Detail"}{" "}
               <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
             </span>
-            <span className="text-[0.7rem] text-sky-100/40">Dedicated Page</span>
+            <span className="text-[0.7rem] text-sky-100/40">
+              {language === "id" ? "Halaman Detail" : "Dedicated Page"}
+            </span>
           </div>
         </div>
       </Link>

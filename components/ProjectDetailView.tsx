@@ -14,9 +14,12 @@ import {
   Sparkles,
   Laptop,
   ArrowRight,
+  Globe,
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import type { Project } from "@/data/projects";
+import { getLocalizedProject } from "@/data/projects.en";
+import { useLanguage } from "@/context/LanguageContext";
 
 type Props = {
   project: Project;
@@ -25,6 +28,11 @@ type Props = {
 };
 
 export default function ProjectDetailView({ project, prevProject, nextProject }: Props) {
+  const { language, toggleLanguage } = useLanguage();
+  const localized = getLocalizedProject(project, language);
+  const localizedPrev = prevProject ? getLocalizedProject(prevProject, language) : undefined;
+  const localizedNext = nextProject ? getLocalizedProject(nextProject, language) : undefined;
+
   const images =
     project.screenshots && project.screenshots.length > 0
       ? project.screenshots
@@ -58,10 +66,18 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
             className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-sky-200 transition-all hover:border-cyan-400/50 hover:bg-cyan-500/15 hover:text-white"
           >
             <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" />
-            <span>Kembali ke Portfolio</span>
+            <span>{language === "id" ? "Kembali ke Portfolio" : "Back to Portfolio"}</span>
           </Link>
 
           <div className="flex items-center gap-2.5">
+            <button
+              onClick={toggleLanguage}
+              className="inline-flex items-center gap-2 rounded-full border border-cyan-400/40 bg-cyan-950/70 px-3.5 py-2 text-xs font-extrabold text-cyan-200 shadow-[0_4px_15px_rgba(0,0,0,0.3)] backdrop-blur-md transition hover:scale-105 hover:bg-cyan-500/20 active:scale-95"
+              title="Switch Language / Ganti Bahasa"
+            >
+              <Globe size={14} className="text-cyan-300 animate-pulse" />
+              <span>{language === "id" ? "ID 🇮🇩" : "EN 🇬🇧"}</span>
+            </button>
             {project.repoUrl && (
               <a
                 href={project.repoUrl}
@@ -107,11 +123,11 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
           </div>
 
           <h1 className="text-3xl font-black leading-tight text-white md:text-5xl">
-            {project.title}
+            {localized.title}
           </h1>
 
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-sky-100/75 md:text-lg">
-            {project.desc}
+            {localized.desc}
           </p>
         </div>
 
@@ -132,7 +148,7 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
                   >
                     <Image
                       src={images[activeImageIdx]}
-                      alt={`${project.title} screenshot ${activeImageIdx + 1}`}
+                      alt={`${localized.title} screenshot ${activeImageIdx + 1}`}
                       fill
                       priority
                       className="object-contain p-2"
@@ -215,7 +231,7 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
         <section className="mb-12">
           <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-cyan-300">
             <Layers size={16} />
-            <span>Teknologi & Stack</span>
+            <span>{language === "id" ? "Teknologi & Stack" : "Technology & Stack"}</span>
           </div>
           <div className="mt-4 flex flex-wrap gap-2.5">
             {project.stack.map((item) => (
@@ -234,32 +250,42 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
           <div className="clay-panel rounded-[2.5rem] border border-white/10 p-6 md:p-10">
             <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-cyan-300">
               <Laptop size={16} />
-              <span>Ringkasan & Detail Arsitektur</span>
+              <span>
+                {language === "id"
+                  ? "Ringkasan & Detail Arsitektur"
+                  : "Architecture & Overview"}
+              </span>
             </div>
             <h2 className="mt-3 text-2xl font-black text-white md:text-3xl">
-              Tentang Projek
+              {language === "id" ? "Tentang Projek" : "About This Project"}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-sky-100/80 md:text-lg">
-              {project.longDesc}
+              {localized.longDesc}
             </p>
           </div>
         </section>
 
         {/* Feature Modules */}
-        {project.featureModules && project.featureModules.length > 0 && (
+        {localized.featureModules && localized.featureModules.length > 0 && (
           <section className="mb-16">
             <div className="mb-6">
               <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-emerald-300">
                 <Sparkles size={16} />
-                <span>Fitur & Modul Sistem</span>
+                <span>
+                  {language === "id"
+                    ? "Fitur & Modul Sistem"
+                    : "System Features & Modules"}
+                </span>
               </div>
               <h2 className="mt-2 text-2xl font-black text-white md:text-3xl">
-                Fitur Utama yang Dibangun
+                {language === "id"
+                  ? "Fitur Utama yang Dibangun"
+                  : "Key Features Built"}
               </h2>
             </div>
 
             <div className="grid gap-6 md:grid-cols-2">
-              {project.featureModules.map((mod, idx) => (
+              {localized.featureModules.map((mod, idx) => (
                 <div
                   key={idx}
                   className="clay-panel rounded-[2rem] border border-white/10 p-6"
@@ -299,13 +325,21 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
             <div>
               <h3 className="text-xl font-black text-white">
                 {project.demoUrl
-                  ? "Tertarik mencoba aplikasi ini secara langsung?"
-                  : "Ingin melihat arsitektur & source code projek ini?"}
+                  ? language === "id"
+                    ? "Tertarik mencoba aplikasi ini secara langsung?"
+                    : "Interested in trying this application live?"
+                  : language === "id"
+                    ? "Ingin melihat arsitektur & source code projek ini?"
+                    : "Want to inspect the architecture & source code?"}
               </h3>
               <p className="mt-1 text-sm text-sky-100/70">
                 {project.demoUrl
-                  ? "Akses demo interaktif, kunjungi deployment produksi publik, atau tinjau repositori kodenya."
-                  : "Jelajahi kode sumber, dokumentasi teknis, dan hasil eksperimen langsung di GitHub."}
+                  ? language === "id"
+                    ? "Akses demo interaktif, kunjungi deployment produksi publik, atau tinjau repositori kodenya."
+                    : "Explore the interactive demo, visit the live production deployment, or review the repository."
+                  : language === "id"
+                    ? "Jelajahi kode sumber, dokumentasi teknis, dan hasil eksperimen langsung di GitHub."
+                    : "Browse the source code, technical documentation, and experiment outputs directly on GitHub."}
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3">
@@ -317,7 +351,7 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-black text-white transition-all hover:border-cyan-400/50 hover:bg-white/20"
                 >
                   <FaGithub size={16} />
-                  <span>Lihat di GitHub</span>
+                  <span>{language === "id" ? "Lihat di GitHub" : "View on GitHub"}</span>
                 </a>
               )}
               {project.demoUrl && (
@@ -327,7 +361,7 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-cyan-400/50 bg-cyan-500/25 px-6 py-3.5 text-sm font-black text-white shadow-[0_0_25px_rgba(34,211,238,0.3)] transition-all hover:bg-cyan-500/40"
                 >
-                  <span>Kunjungi Live Demo</span>
+                  <span>{language === "id" ? "Kunjungi Live Demo" : "Visit Live Demo"}</span>
                   <ExternalLink size={16} />
                 </a>
               )}
@@ -337,27 +371,31 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
 
         {/* Next / Previous Project Navigation */}
         <nav className="flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          {prevProject ? (
+          {localizedPrev ? (
             <Link
-              href={`/projects/${prevProject.slug}`}
+              href={`/projects/${localizedPrev.slug}`}
               className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 transition-all hover:border-cyan-400/40 hover:bg-white/10"
             >
               <ArrowLeft size={20} className="text-cyan-300 transition-transform group-hover:-translate-x-1" />
               <div>
-                <span className="block text-[0.7rem] uppercase tracking-wider text-sky-100/50">Projek Sebelumnya</span>
-                <span className="text-sm font-bold text-white">{prevProject.title}</span>
+                <span className="block text-[0.7rem] uppercase tracking-wider text-sky-100/50">
+                  {language === "id" ? "Projek Sebelumnya" : "Previous Project"}
+                </span>
+                <span className="text-sm font-bold text-white">{localizedPrev.title}</span>
               </div>
             </Link>
           ) : <div />}
 
-          {nextProject ? (
+          {localizedNext ? (
             <Link
-              href={`/projects/${nextProject.slug}`}
+              href={`/projects/${localizedNext.slug}`}
               className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 text-right transition-all hover:border-cyan-400/40 hover:bg-white/10 sm:ml-auto"
             >
               <div>
-                <span className="block text-[0.7rem] uppercase tracking-wider text-sky-100/50">Projek Selanjutnya</span>
-                <span className="text-sm font-bold text-white">{nextProject.title}</span>
+                <span className="block text-[0.7rem] uppercase tracking-wider text-sky-100/50">
+                  {language === "id" ? "Projek Selanjutnya" : "Next Project"}
+                </span>
+                <span className="text-sm font-bold text-white">{localizedNext.title}</span>
               </div>
               <ArrowRight size={20} className="text-cyan-300 transition-transform group-hover:translate-x-1" />
             </Link>

@@ -25,9 +25,9 @@ import {
 import {
   certificates,
   getPreviewImage,
-  type Certificate,
   type CertificateTag,
 } from "@/data/certificates";
+import { getLocalizedCertificate } from "@/data/certificates.en";
 
 /* ─────────────── Tag config ─────────────── */
 const TAG_CONFIG: Record<
@@ -197,6 +197,7 @@ export default function CertificatesSection() {
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {visibleCertificates.map((cert, index) => {
             const previewUrl = getPreviewImage(cert);
+            const localized = getLocalizedCertificate(cert, language);
             return (
               <motion.article
                 key={`${activeTag}-${activeYear}-${cert.slug}`}
@@ -208,12 +209,16 @@ export default function CertificatesSection() {
                 <Link
                   href={`/certificates/${cert.slug}`}
                   className="relative block w-full overflow-hidden rounded-[2rem] text-left"
-                  aria-label={`Lihat sertifikat ${cert.title}`}
+                  aria-label={
+                    language === "id"
+                      ? `Lihat sertifikat ${localized.title}`
+                      : `View certificate ${localized.title}`
+                  }
                 >
                   <div className="cert-img-wrapper">
                     <Image
                       src={previewUrl}
-                      alt={cert.title}
+                      alt={localized.title}
                       width={600}
                       height={450}
                       className="cert-img transition-transform duration-500 group-hover:scale-105"
@@ -261,13 +266,13 @@ export default function CertificatesSection() {
                   {/* Title */}
                   <Link href={`/certificates/${cert.slug}`}>
                     <h3 className="mt-2 text-lg font-extrabold leading-snug text-white transition-colors hover:text-cyan-300">
-                      {cert.title}
+                      {localized.title}
                     </h3>
                   </Link>
 
                   {/* Description */}
                   <p className="mt-2 line-clamp-3 text-[0.82rem] leading-relaxed text-sky-100/65">
-                    {cert.desc}
+                    {localized.desc}
                   </p>
 
                   {/* Footer */}
@@ -280,7 +285,7 @@ export default function CertificatesSection() {
                         href={`/certificates/${cert.slug}`}
                         className="inline-flex items-center gap-1 rounded-full border border-cyan-400/40 bg-cyan-500/15 px-2.5 py-1 text-[0.7rem] font-bold text-cyan-200 transition hover:bg-cyan-500/30"
                       >
-                        <span>Detail</span>
+                        <span>{language === "id" ? "Detail" : "Details"}</span>
                         <ArrowRight size={11} />
                       </Link>
                       <a
@@ -289,7 +294,15 @@ export default function CertificatesSection() {
                         rel="noopener noreferrer"
                         className="cert-open-link"
                         onClick={(e) => e.stopPropagation()}
-                        title={cert.type === "pdf" ? "Buka file PDF asli" : "Buka gambar asli"}
+                        title={
+                          language === "id"
+                            ? cert.type === "pdf"
+                              ? "Buka file PDF asli"
+                              : "Buka gambar asli"
+                            : cert.type === "pdf"
+                              ? "Open original PDF file"
+                              : "Open original image"
+                        }
                       >
                         <ExternalLink size={12} />
                         <span>{cert.type === "pdf" ? "PDF" : "File"}</span>
