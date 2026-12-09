@@ -136,7 +136,7 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
                       fill
                       priority
                       className="object-contain p-2"
-                      sizes="(max-width: 1200px) 100vw, 1200px"
+                      sizes="(max-width: 768px) 95vw, 1100px"
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -184,6 +184,7 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
                         src={img}
                         alt={`Thumbnail ${idx + 1}`}
                         fill
+                        sizes="110px"
                         className="object-cover"
                       />
                     </button>

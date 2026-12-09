@@ -64,7 +64,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed left-0 right-0 top-0 z-50 px-4 py-4">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-[2rem] border border-white/20 bg-sky-100/10 px-5 py-3 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur-2xl">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-[2rem] border border-cyan-300/20 bg-slate-950/75 px-5 py-3 shadow-[0_18px_60px_rgba(0,0,0,0.48)] backdrop-blur-2xl">
         <button onClick={() => scrollTo("home")} className="flex items-center gap-3" aria-label="Back to home">
           <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-sky-300 to-cyan-600 text-slate-950 shadow-[inset_5px_5px_12px_rgba(255,255,255,0.45),inset_-6px_-6px_14px_rgba(0,44,90,0.55)]">
             <Waves size={24} />

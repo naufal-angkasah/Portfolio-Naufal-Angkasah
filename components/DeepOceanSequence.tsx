@@ -109,23 +109,29 @@ export default function DeepOceanSequence() {
         img.onerror = () => resolve();
       });
 
-    // Progressive loading: 1) first frame + anchor keyframes, 2) remaining frames in batches
+    // Progressive loading: 1) frame 0 immediately, 2) wait 600ms so initial page/LCP finishes cleanly,
+    // 3) anchor keyframes + small batches of 3 to avoid network congestion / ERR_ABORTED
     const preloadSequence = async () => {
       await loadSingleFrame(0);
+      await new Promise((r) => setTimeout(r, 600));
+      if (isDisposed) return;
+
       const anchors: number[] = [];
-      for (let i = 5; i < TOTAL_FRAMES; i += 5) anchors.push(i);
+      for (let i = 6; i < TOTAL_FRAMES; i += 6) anchors.push(i);
       if (anchors[anchors.length - 1] !== TOTAL_FRAMES - 1) {
         anchors.push(TOTAL_FRAMES - 1);
       }
-      await Promise.all(anchors.map((i) => loadSingleFrame(i)));
+      for (let start = 0; start < anchors.length; start += 3) {
+        if (isDisposed) break;
+        await Promise.all(anchors.slice(start, start + 3).map((i) => loadSingleFrame(i)));
+      }
       renderFrame(true);
 
-      // Load remaining intermediate frames in smooth batches of 6
       const remaining: number[] = [];
       for (let i = 1; i < TOTAL_FRAMES; i++) {
         if (!loaded[i]) remaining.push(i);
       }
-      const BATCH_SIZE = 6;
+      const BATCH_SIZE = 3;
       for (let start = 0; start < remaining.length; start += BATCH_SIZE) {
         if (isDisposed) break;
         const batch = remaining.slice(start, start + BATCH_SIZE);

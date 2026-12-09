@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   Award,
@@ -194,21 +194,13 @@ export default function CertificatesSection() {
       </p>
 
       {/* ── Grid ── */}
-      <motion.div
-        layout
-        className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
-      >
-        <AnimatePresence mode="popLayout" initial={false}>
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {visibleCertificates.map((cert, index) => {
             const previewUrl = getPreviewImage(cert);
             return (
               <motion.article
-                key={cert.slug}
-                layout
+                key={`${activeTag}-${activeYear}-${cert.slug}`}
                 initial={false}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.25 }}
                 whileHover={{ y: -6 }}
                 className="cert-card clay-panel group overflow-hidden rounded-[2.5rem] p-4"
               >
@@ -308,8 +300,7 @@ export default function CertificatesSection() {
               </motion.article>
             );
           })}
-        </AnimatePresence>
-      </motion.div>
+      </div>
 
       {/* Show More / Show Less Button */}
       {filtered.length > 6 && (

@@ -25,7 +25,7 @@ const photos: PhotoItem[] = [
     location: "Yogyakarta, Indonesia",
     tag: "Travel & Culture",
     icon: MapPin,
-    tagColor: "bg-emerald-400/20 text-emerald-300 border-emerald-400/30",
+    tagColor: "bg-slate-950/80 text-emerald-300 border-emerald-400/50",
   },
   {
     id: "transformers",
@@ -34,7 +34,7 @@ const photos: PhotoItem[] = [
     location: "Robotics & Tech Exhibit",
     tag: "AI & Tech Enthusiast",
     icon: Bot,
-    tagColor: "bg-cyan-400/20 text-cyan-300 border-cyan-400/30",
+    tagColor: "bg-slate-950/80 text-cyan-200 border-cyan-400/50",
   },
 ];
 
@@ -149,30 +149,28 @@ export default function ContactSection() {
 
         {/* Dynamic Interactive Photo Gallery Showcase */}
         <div className="clay-panel flex flex-col justify-between rounded-[2.5rem] p-6 sm:p-8">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="grid h-7 w-7 place-items-center rounded-lg bg-cyan-400/20 text-cyan-300">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-cyan-400/20 text-cyan-300">
                 <Sparkles size={16} />
               </span>
               <h4 className="text-base font-black text-white">
                 {language === "id" ? "Aktivitas & Eksplorasi" : "Activities & Moments"}
               </h4>
             </div>
-            <span className="text-xs font-medium text-cyan-200/60">
+            <span className="text-xs font-medium text-cyan-200/70">
               {language === "id" ? "Klik untuk memperbesar" : "Click to view full"}
             </span>
           </div>
 
           {/* Dual Photo Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-auto">
-            {photos.map((photo, index) => {
+            {photos.map((photo) => {
               const IconComp = photo.icon;
               return (
                 <motion.div
                   key={photo.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.15 }}
+                  initial={false}
                   whileHover={{ y: -6, scale: 1.02 }}
                   onClick={() => setSelectedPhoto(photo)}
                   className="group relative cursor-pointer overflow-hidden rounded-[2rem] border border-cyan-200/20 bg-slate-950/40 p-2.5 shadow-[0_15px_35px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-all duration-300 hover:border-cyan-300/50 hover:shadow-[0_20px_45px_rgba(6,182,212,0.25)]"

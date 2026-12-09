@@ -1591,13 +1591,4 @@ body.cursor-interactive .octopus-body::before {
   transform: translateY(-1px);
 }
 
-/* ── Performance Optimization: Content Visibility for Below-the-Fold Sections ── */
-#skills,
-#how-i-work,
-#projects,
-#certificates,
-#experience,
-#contact {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 800px;
-}
+/* Clean GPU compositing without anchor-jump blank paint issues */

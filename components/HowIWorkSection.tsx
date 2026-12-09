@@ -82,10 +82,9 @@ export default function HowIWorkSection() {
           return (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "250px 0px" }}
-              transition={{ delay: i * 0.03, duration: 0.2 }}
+              initial={false}
+              whileHover={{ y: -5 }}
+              transition={{ duration: 0.2 }}
               className="work-style-card"
             >
               <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-cyan-300/15 text-cyan-200">
@@ -100,13 +99,7 @@ export default function HowIWorkSection() {
 
       {/* Fit / Not Fit */}
       <div className="mt-10 grid gap-6 md:grid-cols-2">
-        <motion.div
-          initial={{ opacity: 0, x: -12 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "250px 0px" }}
-          transition={{ duration: 0.2 }}
-          className="fit-card good-fit"
-        >
+        <div className="fit-card good-fit">
           <div className="mb-5 flex items-center gap-3">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-300/15 text-emerald-300">
               <CheckCircle2 size={22} />
@@ -123,15 +116,9 @@ export default function HowIWorkSection() {
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, x: 12 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "250px 0px" }}
-          transition={{ duration: 0.2 }}
-          className="fit-card not-fit"
-        >
+        <div className="fit-card not-fit">
           <div className="mb-5 flex items-center gap-3">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-red-300/15 text-red-300">
               <XCircle size={22} />
@@ -148,7 +135,7 @@ export default function HowIWorkSection() {
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

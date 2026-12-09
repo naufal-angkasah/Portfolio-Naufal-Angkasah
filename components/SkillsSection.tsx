@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 
 type SkillCategory = "All" | "Full Stack" | "Security" | "Data & Tools";
@@ -143,27 +142,20 @@ export default function SkillsSection() {
         </div>
 
         {/* Floating Glassmorphism Skill Bubbles Cloud */}
-        <motion.div layout className="flex flex-wrap gap-3.5">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {filteredSkills.map((skill, i) => (
-              <motion.span
-                key={skill.name}
-                layout
-                initial={false}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.8, y: -10 }}
-                transition={{ duration: 0.2 }}
-                className="skill-bubble"
-                style={{
-                  animationDelay: `${(i % 6) * 0.45}s`,
-                }}
-              >
-                <span>{skill.icon}</span>
-                <span>{skill.name}</span>
-              </motion.span>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <div className="flex flex-wrap gap-3.5">
+          {filteredSkills.map((skill, i) => (
+            <span
+              key={`${activeTab}-${skill.name}`}
+              className="skill-bubble"
+              style={{
+                animationDelay: `${(i % 6) * 0.45}s`,
+              }}
+            >
+              <span>{skill.icon}</span>
+              <span>{skill.name}</span>
+            </span>
+          ))}
+        </div>
 
         {/* Education & Language Summary */}
         <div className="mt-12 grid gap-6 md:grid-cols-2">

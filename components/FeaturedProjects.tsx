@@ -1,25 +1,28 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, Eye, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { projects, categories, type Project } from "@/data/projects";
+import { useLanguage } from "@/context/LanguageContext";
 
-// ════ Project Card Component with Hover-Paused 3s Auto-Slideshow ════
+// ════ Project Card Component with Viewport-Aware Hover-Paused Slideshow ════
 function ProjectCard({
   project,
   index,
+  language,
 }: {
   project: Project;
   index: number;
+  language: "id" | "en";
 }) {
   const [currentImgIndex, setCurrentImgIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const cardRef = useRef<HTMLElement>(null);
 
-  // Resolve array of images (or fallback to visuals)
   const images =
     project.screenshots && project.screenshots.length > 0
       ? project.screenshots
@@ -30,61 +33,59 @@ function ProjectCard({
   const totalSlides = images ? images.length : project.visuals.length;
 
   useEffect(() => {
-    if (totalSlides <= 1 || isHovered) return;
+    const el = cardRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { rootMargin: "100px 0px", threshold: 0.05 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (totalSlides <= 1 || isHovered || !isInView) return;
 
     const interval = setInterval(() => {
       setCurrentImgIndex((prev) => (prev + 1) % totalSlides);
-    }, 3000);
+    }, 3600);
 
     return () => clearInterval(interval);
-  }, [totalSlides, isHovered]);
+  }, [totalSlides, isHovered, isInView]);
 
   const activeIdx = currentImgIndex % totalSlides;
 
   return (
-    <motion.article
-      layout
-      initial={false}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.9, y: -10 }}
-      transition={{ duration: 0.25 }}
+    <article
+      ref={cardRef}
       className="portfolio-card group block cursor-pointer"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       <Link href={`/projects/${project.slug}`} className="block">
-        {/* Image Area with Auto-Slide */}
+        {/* Image Area with Stable Slideshow */}
         <div className="portfolio-card-image relative overflow-hidden">
           {images ? (
             <div
               className="portfolio-card-image-bg relative h-full w-full"
               style={{ background: project.visuals[0].gradient, padding: 0 }}
             >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={activeIdx}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="absolute inset-0 h-full w-full"
-                >
-                  <Image
-                    src={images[activeIdx]}
-                    alt={`${project.title} — Slide ${activeIdx + 1}`}
-                    fill
-                    priority={index < 4}
-                    loading={index < 6 ? "eager" : "lazy"}
-                    decoding="async"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-contain p-1.5 transition-transform duration-500 group-hover:scale-105"
-                  />
-                </motion.div>
-              </AnimatePresence>
+              <div className="absolute inset-0 h-full w-full">
+                <Image
+                  src={images[activeIdx]}
+                  alt={`${project.title} — Slide ${activeIdx + 1}`}
+                  fill
+                  priority={index < 4}
+                  loading={index < 6 ? "eager" : "lazy"}
+                  decoding="async"
+                  sizes="(max-width: 640px) 92vw, (max-width: 1280px) 46vw, 400px"
+                  className="object-contain p-1.5 transition-all duration-500 group-hover:scale-105"
+                />
+              </div>
 
               {/* Gallery Indicator Dots */}
               {images.length > 1 && (
-                <div className="absolute bottom-2.5 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/50 px-2.5 py-1 backdrop-blur-md">
+                <div className="absolute bottom-2.5 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/55 px-2.5 py-1 backdrop-blur-md">
                   {images.map((_, dotIdx) => (
                     <div
                       key={dotIdx}
@@ -110,7 +111,7 @@ function ProjectCard({
 
           <div className="portfolio-card-overlay">
             <span className="portfolio-card-overlay-btn">
-              <Eye size={14} /> Detail Projek
+              <Eye size={14} /> {language === "id" ? "Detail Projek" : "Project Details"}
             </span>
           </div>
         </div>
@@ -127,7 +128,7 @@ function ProjectCard({
                   window.open(project.demoUrl, "_blank", "noopener,noreferrer");
                 }}
                 className="live-demo-bubble cursor-pointer"
-                title="Buka Live Demo di Tab Baru"
+                title={language === "id" ? "Buka Live Demo di Tab Baru" : "Open Live Demo in New Tab"}
               >
                 <span>Live Demo</span>
                 <ExternalLink size={13} />
@@ -140,7 +141,7 @@ function ProjectCard({
                   window.open(project.repoUrl, "_blank", "noopener,noreferrer");
                 }}
                 className="github-repo-bubble cursor-pointer"
-                title="Buka Repository GitHub di Tab Baru"
+                title={language === "id" ? "Buka Repository GitHub di Tab Baru" : "Open GitHub Repository"}
               >
                 <FaGithub size={13} />
                 <span>GitHub</span>
@@ -179,21 +180,22 @@ function ProjectCard({
           {/* Action Link Footer */}
           <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 text-xs font-bold text-cyan-300">
             <span className="inline-flex items-center gap-1 group-hover:underline">
-              Lihat Detail Halaman <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+              {language === "id" ? "Lihat Detail Halaman" : "View Project Detail"}{" "}
+              <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
             </span>
             <span className="text-[0.7rem] text-sky-100/40">Dedicated Page</span>
           </div>
         </div>
       </Link>
-    </motion.article>
+    </article>
   );
 }
 
 export default function FeaturedProjects() {
+  const { language } = useLanguage();
   const [activeFilter, setActiveFilter] = useState("All");
   const [showAll, setShowAll] = useState(false);
 
-  // Count projects per category
   const projectCounts: Record<string, number> = {
     All: projects.length,
     ...Object.fromEntries(
@@ -210,7 +212,7 @@ export default function FeaturedProjects() {
       : projects.filter((p) => p.category === activeFilter);
 
   const visibleProjects = showAll ? filtered : filtered.slice(0, 6);
-  const hiddenCount = filtered.length - 6;
+  const hiddenCount = Math.max(filtered.length - 6, 0);
 
   const handleFilterChange = (cat: string) => {
     setActiveFilter(cat);
@@ -229,15 +231,18 @@ export default function FeaturedProjects() {
             Featured Projects
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-sky-100/70">
-            Koleksi {projects.length} projek unggulan mencakup AI &amp; Data, Full Stack
-            Enterprise, Web Development, Network Security, hingga Education. Setiap projek dilengkapi halaman detail mandiri serta tautan Live Demo atau GitHub.
+            {language === "id"
+              ? `Koleksi ${projects.length} projek unggulan mencakup AI & Data, Full Stack Enterprise, Web Development, Network Security, hingga Education. Setiap projek dilengkapi halaman detail mandiri serta tautan Live Demo atau GitHub.`
+              : `A curated collection of ${projects.length} projects spanning AI & Data, Full Stack Enterprise, Web Development, Network Security, and Education. Each project features a dedicated detail page with Live Demo or GitHub links.`}
           </p>
         </div>
 
-        <div className="flex items-center gap-2 rounded-2xl border border-cyan-400/20 bg-cyan-950/40 px-4 py-2.5 backdrop-blur-md">
+        <div className="flex shrink-0 items-center gap-2 self-start rounded-2xl border border-cyan-400/20 bg-cyan-950/50 px-4 py-2.5 backdrop-blur-md md:self-auto">
           <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-xs font-bold text-cyan-200">
-            {projects.length} Total Projek Aktif
+            {language === "id"
+              ? `${projects.length} Total Projek Aktif`
+              : `${projects.length} Active Projects`}
           </span>
         </div>
       </div>
@@ -253,9 +258,9 @@ export default function FeaturedProjects() {
               onClick={() => handleFilterChange(cat)}
               className={`portfolio-filter-btn ${isActive ? "active" : ""}`}
             >
-              <span>{cat}</span>
+              <span>{cat === "All" && language === "id" ? "Semua" : cat}</span>
               <span
-                className={`ml-1.5 rounded-full px-2 py-0.5 text-[0.65rem] font-black transition-colors ${
+                className={`ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[0.65rem] font-black ${
                   isActive
                     ? "bg-slate-950 text-cyan-300"
                     : "bg-white/10 text-sky-100/60"
@@ -268,21 +273,17 @@ export default function FeaturedProjects() {
         })}
       </div>
 
-      {/* Projects Grid */}
-      <motion.div
-        layout
-        className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
-      >
-        <AnimatePresence mode="popLayout" initial={false}>
-          {visibleProjects.map((project, index) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              index={index}
-            />
-          ))}
-        </AnimatePresence>
-      </motion.div>
+      {/* Projects Grid — deterministic render with zero ghost cards on tab switch */}
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        {visibleProjects.map((project, index) => (
+          <ProjectCard
+            key={`${activeFilter}-${project.slug}`}
+            project={project}
+            index={index}
+            language={language}
+          />
+        ))}
+      </div>
 
       {/* Show More / Show Less Button */}
       {filtered.length > 6 && (
@@ -293,11 +294,15 @@ export default function FeaturedProjects() {
           >
             {showAll ? (
               <>
-                <ChevronUp size={18} /> Tampilkan Lebih Sedikit
+                <ChevronUp size={18} />{" "}
+                {language === "id" ? "Tampilkan Lebih Sedikit" : "Show Less"}
               </>
             ) : (
               <>
-                <ChevronDown size={18} /> Lihat {hiddenCount} Projek Lainnya
+                <ChevronDown size={18} />{" "}
+                {language === "id"
+                  ? `Lihat ${hiddenCount} Projek Lainnya`
+                  : `View ${hiddenCount} More Projects`}
               </>
             )}
           </button>

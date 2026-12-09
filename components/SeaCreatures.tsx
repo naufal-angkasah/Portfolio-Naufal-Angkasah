@@ -51,7 +51,7 @@ export default function SeaCreatures() {
   useEffect(() => { reportReady(READY_IDS.SEA); }, [reportReady]);
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-[12] overflow-hidden opacity-85">
+    <div className="pointer-events-none absolute inset-0 -z-[5] overflow-hidden opacity-75">
       {creatures.map((c, index) => (
         <motion.div
           key={c.id}

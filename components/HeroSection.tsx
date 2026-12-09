@@ -103,7 +103,7 @@ export default function HeroSection() {
 
         {/* Title */}
         <h1 className="max-w-4xl text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
-          Naufal Angkasah —<span className="text-gradient">{t.titleSub}</span>.
+          Naufal Angkasah — <span className="text-gradient">{t.titleSub}</span>.
         </h1>
 
         {/* Subtitle */}
