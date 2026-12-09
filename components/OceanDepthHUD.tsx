@@ -13,10 +13,10 @@ type DepthZone = {
 
 const DEPTH_ZONES: DepthZone[] = [
   { id: "home", depth: 0, labelId: "Permukaan", labelEn: "Surface", zoneName: "Sunlight" },
-  { id: "projects", depth: 200, labelId: "Proyek", labelEn: "Projects", zoneName: "Coral Shelf" },
+  { id: "projects", depth: 200, labelId: "Proyek", labelEn: "Projects", zoneName: "Coral" },
   { id: "about", depth: 800, labelId: "Tentang", labelEn: "About", zoneName: "Twilight" },
   { id: "skills", depth: 2000, labelId: "Keahlian", labelEn: "Skills", zoneName: "Midnight" },
-  { id: "experience", depth: 3200, labelId: "Pengalaman", labelEn: "Experience", zoneName: "Deep Current" },
+  { id: "experience", depth: 3200, labelId: "Pengalaman", labelEn: "Experience", zoneName: "Current" },
   { id: "certificates", depth: 4500, labelId: "Sertifikat", labelEn: "Certs", zoneName: "Abyssal" },
   { id: "how-i-work", depth: 5400, labelId: "Cara Kerja", labelEn: "Workflow", zoneName: "Abyssal" },
   { id: "contact", depth: 6500, labelId: "Kontak", labelEn: "Contact", zoneName: "Hadal" },

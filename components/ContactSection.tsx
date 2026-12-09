@@ -72,9 +72,9 @@ export default function ContactSection() {
         </h2>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_1.4fr] items-stretch">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1.4fr] items-stretch">
         {/* Contact Info Card */}
-        <div className="clay-panel flex flex-col justify-between rounded-[2.5rem] p-8 md:p-10">
+        <div className="clay-panel min-w-0 overflow-hidden flex flex-col justify-between rounded-[2.5rem] p-5 sm:p-8 md:p-10">
           <div>
             <h3 className="text-2xl font-black text-white">
               {language === "id" ? "Mari Berkolaborasi! 🚀" : "Let's Collaborate! 🚀"}
@@ -93,8 +93,8 @@ export default function ContactSection() {
                 <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-400/20 text-cyan-200">
                   <Mail size={20} />
                 </div>
-                <div>
-                  <p className="text-sm font-bold text-white">ahmad.naufalangkasah@gmail.com</p>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs sm:text-sm font-bold text-white break-all sm:break-normal">ahmad.naufalangkasah@gmail.com</p>
                   <p className="text-xs font-medium text-cyan-200/70">
                     {copied
                       ? language === "id"
@@ -116,9 +116,9 @@ export default function ContactSection() {
                 <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-400/20 text-cyan-200">
                   <FaGithub size={20} />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <span className="text-sm font-bold text-white">GitHub Profile</span>
-                  <p className="text-xs text-sky-100/50">github.com/naufal-angkasah</p>
+                  <p className="truncate text-xs text-sky-100/50">github.com/naufal-angkasah</p>
                 </div>
               </a>
 
@@ -131,9 +131,9 @@ export default function ContactSection() {
                 <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-400/20 text-cyan-200">
                   <FaLinkedin size={20} />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <span className="text-sm font-bold text-white">LinkedIn Profile</span>
-                  <p className="text-xs text-sky-100/50">linkedin.com/in/naufal-angkasah</p>
+                  <p className="truncate text-xs text-sky-100/50">linkedin.com/in/naufal-angkasah</p>
                 </div>
               </a>
             </div>
@@ -148,7 +148,7 @@ export default function ContactSection() {
         </div>
 
         {/* Dynamic Interactive Photo Gallery Showcase */}
-        <div className="clay-panel flex flex-col justify-between rounded-[2.5rem] p-6 sm:p-8">
+        <div className="clay-panel min-w-0 overflow-hidden flex flex-col justify-between rounded-[2.5rem] p-5 sm:p-8">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-cyan-400/20 text-cyan-300">
