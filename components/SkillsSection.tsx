@@ -25,7 +25,9 @@ const skills: SkillItem[] = [
   { name: "Framer Motion", category: "Full Stack", icon: "✨" },
   { name: "Node.js", category: "Full Stack", icon: "🟩" },
   { name: "Express.js", category: "Full Stack", icon: "🚂" },
-  { name: "PHP 8.3 & Laravel", category: "Full Stack", icon: "🐘" },
+  { name: "PHP 8.3 & Laravel 13", category: "Full Stack", icon: "🐘" },
+  { name: "Three.js & 3D GLB", category: "Full Stack", icon: "🧊" },
+  { name: "Inertia.js", category: "Full Stack", icon: "🔀" },
   { name: "PWA & Service Worker", category: "Full Stack", icon: "📱" },
   { name: "Vercel Serverless Functions", category: "Full Stack", icon: "⚡" },
   { name: "RESTful API", category: "Full Stack", icon: "🔌" },
@@ -34,9 +36,15 @@ const skills: SkillItem[] = [
   { name: "HTML5 & CSS3", category: "Full Stack", icon: "🌐" },
 
   // ═══ DATA, CLOUD & INTEGRATION ═══
+  { name: "OpenAI Realtime WebRTC Voice", category: "Data & Tools", icon: "🎙️" },
+  { name: "RAG & pgvector Search", category: "Data & Tools", icon: "🧬" },
   { name: "Google Gemini Vision API", category: "Data & Tools", icon: "👁️" },
+  { name: "Google Genkit AI", category: "Data & Tools", icon: "✨" },
   { name: "AI Vision & Dual OCR", category: "Data & Tools", icon: "📷" },
+  { name: "Prisma ORM & Neon PostgreSQL", category: "Data & Tools", icon: "💎" },
   { name: "Supabase & PostgreSQL", category: "Data & Tools", icon: "⚡" },
+  { name: "ClickHouse Analytics", category: "Data & Tools", icon: "⚡" },
+  { name: "Xendit & Biteship Logistics API", category: "Data & Tools", icon: "📦" },
   { name: "Recharts Financial Analytics", category: "Data & Tools", icon: "📊" },
   { name: "SheetJS Excel Engine", category: "Data & Tools", icon: "📑" },
   { name: "Vite 8 Build Tool", category: "Data & Tools", icon: "⚡" },
@@ -61,6 +69,8 @@ const skills: SkillItem[] = [
   { name: "POS Engine & Receipt Print", category: "Data & Tools", icon: "🧾" },
 
   // ═══ SECURITY, NETWORKING & DEVOPS ═══
+  { name: "Cloudflare Turnstile & Rate Limiting", category: "Security", icon: "☁️" },
+  { name: "NS-3 Network Simulation", category: "Security", icon: "📡" },
   { name: "Dual-Session Isolation & Middleware", category: "Security", icon: "🛡️" },
   { name: "Web Penetration Testing", category: "Security", icon: "🔍" },
   { name: "Vulnerability Patching", category: "Security", icon: "🛡️" },

@@ -29,7 +29,7 @@ export default function FlowFieldBackground({
     const container = containerRef.current;
     if (!canvas || !container) return;
 
-    const ctx = canvas.getContext("2d", { alpha: false });
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     let width = window.innerWidth;
@@ -233,14 +233,15 @@ export default function FlowFieldBackground({
       tick++;
       currentScrollY = window.scrollY;
 
-      // Fast background clear
+      // Transparent clear so DeepOceanSequence shines through underneath
       ctx.globalAlpha = 1;
-      ctx.fillStyle = `rgb(${br},${bg_},${bb})`;
-      ctx.fillRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
 
-      // Blit cached vignette
+      // Subtle atmospheric edge vignette
       if (vigCanvas) {
+        ctx.globalAlpha = 0.55;
         ctx.drawImage(vigCanvas, 0, 0, width, height);
+        ctx.globalAlpha = 1;
       }
 
       for (let i = 0; i < particles.length; i++) {

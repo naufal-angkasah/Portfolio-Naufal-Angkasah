@@ -12,10 +12,13 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import LoadingScreen from "@/components/LoadingScreen";
 import HowIWorkSection from "@/components/HowIWorkSection";
+import OceanDivider from "@/components/OceanDivider";
+import OceanDepthHUD from "@/components/OceanDepthHUD";
 
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ReadyProvider } from "@/context/ReadyContext";
 
+const DeepOceanSequence = dynamic(() => import("@/components/DeepOceanSequence"), { ssr: false });
 const SeaCreatures = dynamic(() => import("@/components/SeaCreatures"), { ssr: false });
 const NeuralBackground = dynamic(() => import("@/components/ui/flow-field-background"), { ssr: false });
 
@@ -23,41 +26,67 @@ export default function HomePage() {
   return (
     <ReadyProvider>
       <LanguageProvider>
-      <main className="relative isolate min-h-screen overflow-hidden text-slate-100">
-        {/* Loading Screen */}
-        <LoadingScreen />
+        <main className="relative isolate min-h-screen overflow-hidden text-slate-100">
+          {/* Loading Screen */}
+          <LoadingScreen />
 
-        {/* Fixed Background — deep ocean gradient */}
-        <div className="fixed inset-0 -z-20 deep-ocean" />
+          {/* Fixed Deep Ocean Scroll-Driven Image Sequence (60 WebP Frames: 0m -> 6,500m) */}
+          <DeepOceanSequence />
 
-        {/* Flow Field Particle Layer — scroll parallax + cursor repulsion */}
-        <div className="fixed inset-0 -z-10 pointer-events-none">
-          <NeuralBackground
-            color="#22d3ee"
-            particleCount={130}
-            speed={0.5}
-            bgColor="#031226"
-            className="opacity-70"
-          />
-        </div>
+          {/* Bioluminescent Plankton Particle Layer — transparent scroll parallax + cursor repulsion */}
+          <div className="fixed inset-0 -z-10 pointer-events-none">
+            <NeuralBackground
+              color="#22d3ee"
+              particleCount={110}
+              speed={0.48}
+              bgColor="#031226"
+              className="opacity-55"
+            />
+          </div>
 
-        {/* Ambient Sea Creatures Layer */}
-        <SeaCreatures />
+          {/* Habitat-Synchronized Sea Creatures Layer */}
+          <SeaCreatures />
 
-        {/* Navigation */}
-        <Navbar />
+          {/* Live Ocean Depth Telemetry HUD (Desktop) */}
+          <OceanDepthHUD />
 
-        {/* Content Sections */}
-        <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <HowIWorkSection />
-        <FeaturedProjects />
-        <CertificatesSection />
-        <ExperienceSection />
-        <ContactSection />
-        <Footer />
-      </main>
+          {/* Navigation */}
+          <Navbar />
+
+          {/* ═══ THE DEEP DIVE JOURNEY (0m Sunlight -> 6,500m Hadal Trench) ═══ */}
+          {/* 0m — Sunlight Surface */}
+          <HeroSection />
+
+          {/* 200m — Coral Shelf: Flagship Portfolio Showcase */}
+          <OceanDivider depth="-200m" zone="Coral Shelf" subtitle="Flagship Works" />
+          <FeaturedProjects />
+
+          {/* 800m — Twilight Zone: Profile & Services */}
+          <OceanDivider depth="-800m" zone="Twilight Zone" subtitle="Identity & Craft" />
+          <AboutSection />
+
+          {/* 2,000m — Midnight Lab: Tech Arsenal & Education */}
+          <OceanDivider depth="-2,000m" zone="Midnight Lab" subtitle="Tech Arsenal" />
+          <SkillsSection />
+
+          {/* 3,200m — Deep Current: Professional Journey */}
+          <OceanDivider depth="-3,200m" zone="Deep Current" subtitle="Career Journey" />
+          <ExperienceSection />
+
+          {/* 4,500m — Abyssal Vault: Verified Certifications */}
+          <OceanDivider depth="-4,500m" zone="Abyssal Vault" subtitle="Achievements" />
+          <CertificatesSection />
+
+          {/* 5,400m — Abyssal Principles: Collaboration Style */}
+          <OceanDivider depth="-5,400m" zone="Abyssal Plain" subtitle="How I Work" />
+          <HowIWorkSection />
+
+          {/* 6,500m — Hadal Sanctuary: Contact & Collaboration */}
+          <OceanDivider depth="-6,500m" zone="Hadal Trench" subtitle="Get In Touch" />
+          <ContactSection />
+
+          <Footer />
+        </main>
       </LanguageProvider>
     </ReadyProvider>
   );

@@ -15,6 +15,7 @@ import {
   Laptop,
   ArrowRight,
 } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import type { Project } from "@/data/projects";
 
 type Props = {
@@ -60,7 +61,18 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
             <span>Kembali ke Portfolio</span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-bold text-slate-100 transition-all hover:border-cyan-400/50 hover:bg-white/20 hover:text-white"
+              >
+                <FaGithub size={15} />
+                <span className="hidden sm:inline">GitHub</span>
+              </a>
+            )}
             {project.demoUrl && (
               <a
                 href={project.demoUrl}
@@ -87,6 +99,11 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
             <span className="rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-1 text-xs font-bold text-emerald-200">
               {project.type}
             </span>
+            {project.statusBadge && (
+              <span className="rounded-full border border-sky-300/30 bg-sky-500/15 px-3.5 py-1 text-xs font-bold text-sky-200">
+                {project.statusBadge}
+              </span>
+            )}
           </div>
 
           <h1 className="text-3xl font-black leading-tight text-white md:text-5xl">
@@ -275,26 +292,45 @@ export default function ProjectDetailView({ project, prevProject, nextProject }:
           </section>
         )}
 
-        {/* Live Demo Callout */}
-        {project.demoUrl && (
+        {/* Live Demo & GitHub Callout */}
+        {(project.demoUrl || project.repoUrl) && (
           <div className="clay-panel mb-16 flex flex-col items-center justify-between gap-6 rounded-[2.5rem] border border-cyan-500/30 bg-gradient-to-r from-cyan-950/40 to-slate-900/60 p-8 text-center md:flex-row md:text-left">
             <div>
               <h3 className="text-xl font-black text-white">
-                Tertarik mencoba aplikasi ini secara langsung?
+                {project.demoUrl
+                  ? "Tertarik mencoba aplikasi ini secara langsung?"
+                  : "Ingin melihat arsitektur & source code projek ini?"}
               </h3>
               <p className="mt-1 text-sm text-sky-100/70">
-                Akses demo interaktif atau kunjungi deployment produksi publik.
+                {project.demoUrl
+                  ? "Akses demo interaktif, kunjungi deployment produksi publik, atau tinjau repositori kodenya."
+                  : "Jelajahi kode sumber, dokumentasi teknis, dan hasil eksperimen langsung di GitHub."}
               </p>
             </div>
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-cyan-400/50 bg-cyan-500/25 px-6 py-3.5 text-sm font-black text-white shadow-[0_0_25px_rgba(34,211,238,0.3)] transition-all hover:bg-cyan-500/40"
-            >
-              <span>Kunjungi Live Demo</span>
-              <ExternalLink size={16} />
-            </a>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-black text-white transition-all hover:border-cyan-400/50 hover:bg-white/20"
+                >
+                  <FaGithub size={16} />
+                  <span>Lihat di GitHub</span>
+                </a>
+              )}
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-cyan-400/50 bg-cyan-500/25 px-6 py-3.5 text-sm font-black text-white shadow-[0_0_25px_rgba(34,211,238,0.3)] transition-all hover:bg-cyan-500/40"
+                >
+                  <span>Kunjungi Live Demo</span>
+                  <ExternalLink size={16} />
+                </a>
+              )}
+            </div>
           </div>
         )}
 

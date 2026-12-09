@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, Eye, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import { projects, categories, type Project } from "@/data/projects";
 
 // ════ Project Card Component with Hover-Paused 3s Auto-Slideshow ════
@@ -116,7 +117,7 @@ function ProjectCard({
 
         {/* Card Body */}
         <div className="portfolio-card-body">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex items-center justify-between gap-2">
             <span className="portfolio-card-category">{project.type}</span>
             {project.demoUrl ? (
               <span
@@ -131,8 +132,23 @@ function ProjectCard({
                 <span>Live Demo</span>
                 <ExternalLink size={13} />
               </span>
+            ) : project.repoUrl ? (
+              <span
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  window.open(project.repoUrl, "_blank", "noopener,noreferrer");
+                }}
+                className="github-repo-bubble cursor-pointer"
+                title="Buka Repository GitHub di Tab Baru"
+              >
+                <FaGithub size={13} />
+                <span>GitHub</span>
+              </span>
             ) : (
-              <ExternalLink className="text-cyan-200/50" size={16} />
+              <span className="rounded-full border border-cyan-400/25 bg-cyan-950/60 px-2.5 py-1 text-[0.65rem] font-bold text-cyan-200/80">
+                {project.statusBadge || "Research"}
+              </span>
             )}
           </div>
 
@@ -213,8 +229,8 @@ export default function FeaturedProjects() {
             Featured Projects
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-sky-100/70">
-            Koleksi {projects.length} projek unggulan dari Full Stack Web
-            Development hingga Network Security. Setiap projek dilengkapi halaman detail mandiri untuk informasi menyeluruh.
+            Koleksi {projects.length} projek unggulan mencakup AI &amp; Data, Full Stack
+            Enterprise, Web Development, Network Security, hingga Education. Setiap projek dilengkapi halaman detail mandiri serta tautan Live Demo atau GitHub.
           </p>
         </div>
 

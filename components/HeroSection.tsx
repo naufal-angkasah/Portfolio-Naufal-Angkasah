@@ -151,8 +151,8 @@ export default function HeroSection() {
       <div className="flex justify-center items-center py-6 lg:py-0">
         <GlassmorphismProfileCard
           name="Naufal Angkasah"
-          role="Web Developer & Network Security"
-          email="naufalangkasah@gmail.com"
+          role="Full Stack • AI Systems • Security"
+          email="ahmad.naufalangkasah@gmail.com"
           avatarSrc="/uploads/naufal-profile.jpg"
           statusText={t.statusText}
           glowText={t.glowText}

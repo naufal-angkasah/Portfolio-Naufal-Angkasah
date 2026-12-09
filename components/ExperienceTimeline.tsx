@@ -4,6 +4,13 @@ import React from "react";
 
 const experiences = [
   {
+    company: "Outlook Universe (OUNERS)",
+    role: "Lead Full-Stack & AI Systems Developer",
+    period: "August 2026 - Present",
+    location: "Semarang / Remote",
+    description: "Leading architecture and production deployment of SaaS & commercial systems: OUNERS AI (Multi-Tenant AI Agent, Omnichannel CRM, pgvector RAG & OpenAI Realtime Voice), Karsatigo (Laravel 13 E-Commerce & Biteship), Bylumenia Booking (Next.js + Prisma/Neon), Wimala Land Cluster & PDAM AI Vision, and Semarang Survival Guide PWA.",
+  },
+  {
     company: "IBM SkillsBuild x Hacktiv8",
     role: "AI Agent & Data Analysis Program (Score: 87.15/100)",
     period: "July 2026",

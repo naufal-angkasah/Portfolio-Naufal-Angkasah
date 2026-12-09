@@ -23,12 +23,122 @@ export type Project = {
   screenshots?: string[];
   featureModules?: FeatureModule[];
   demoUrl?: string;
+  repoUrl?: string;
+  statusBadge?: string;
 };
 
-export const categories = ["All", "Full Stack", "Web Dev", "Network Security", "Education"];
+export const categories = ["All", "AI & Data", "Full Stack", "Web Dev", "Network Security", "Education"];
 
 export const projects: Project[] = [
-  // ═══ FULL STACK & WEB DEV PROJECTS WITH SCREENSHOT GALLERIES ═══
+  // ═══ TOP 6 FLAGSHIP PROJECTS (SHOWN FIRST ON HOMEPAGE) ═══
+  {
+    slug: "ouners-ai-platform",
+    title: "OUNERS AI — Multi-Tenant AI Agent, Omnichannel CRM & Mini ERP",
+    type: "AI & SaaS",
+    category: "AI & Data",
+    desc: "Platform SaaS Multi-Tenant AI Agent untuk Sales & CS 24/7: Omnichannel One Inbox (WA, IG, TikTok, Web), RAG pgvector Knowledge Base, OpenAI Realtime WebRTC Voice, CRM Pipeline otomatis, dan Mini ERP.",
+    longDesc:
+      "Platform SaaS enterprise multi-tenant OUNERS AI yang dirancang agar siap disewakan ke berbagai perusahaan dengan isolasi data penuh berbasis Supabase PostgreSQL Row Level Security (RLS) dan pencarian dokumen berbasis pgvector RAG. Menghadirkan Multi-Model AI Brain Router (Google Gemini 2.5 Flash/Pro, GPT-4o, DeepSeek V3, dan Kimi via BYOK/OpenRouter), OpenAI Realtime WebRTC Voice Agent, Omnichannel One Inbox (WhatsApp, Instagram, TikTok, Web, Shopee, Telegram) dengan sakelar instan AI ACTIVE ↔ HUMAN TAKEOVER & Ringkas Chat otomatis, Agentic CRM Pipeline (penangkapan leads, penjadwalan Google Calendar/iCal, split DP), Meta Conversions API (CAPI), serta Mini ERP terintegrasi (katalog stok real-time & pembuatan invoice langsung dari percakapan).",
+    stack: [
+      "Next.js 16 (App Router)",
+      "TypeScript 5",
+      "Tailwind CSS v4",
+      "Supabase PostgreSQL (RLS & pgvector)",
+      "Google Gemini AI (@google/genai)",
+      "OpenAI Realtime WebRTC Voice",
+      "OpenRouter Multi-Model Router",
+      "Meta CAPI & Omnichannel Webhook",
+      "Framer Motion",
+      "Vercel Serverless",
+    ],
+    demoUrl: "https://ai-stelar-ouners.vercel.app/",
+    repoUrl: "https://github.com/naufal-angkasah/ai-stelar-ouners",
+    statusBadge: "Flagship AI SaaS",
+    screenshot: "/projects/screenshots/ouners-ai-1.webp",
+    screenshots: [
+      "/projects/screenshots/ouners-ai-1.webp",
+      "/projects/screenshots/ouners-ai-2.webp",
+      "/projects/screenshots/ouners-ai-3.webp",
+    ],
+    visuals: [
+      { icon: "🤖", gradient: "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%)" },
+      { icon: "🎙️", gradient: "linear-gradient(135deg, #1e3a8a 0%, #0284c7 50%, #06b6d4 100%)" },
+      { icon: "⚡", gradient: "linear-gradient(135deg, #0284c7 0%, #06b6d4 50%, #0f172a 100%)" },
+    ],
+    featureModules: [
+      {
+        icon: "🏢",
+        module: "Multi-Tenant Workspace & Multi-Model AI Brain",
+        features: [
+          { name: "Isolasi Multi-Tenant & Kuota Paket", desc: "Pemisahan data per perusahaan penyewa (RLS Supabase) dengan manajemen kuota AI Credits, Human Agents, dan paket Core hingga Enterprise" },
+          { name: "Multi-Model Brain Router + BYOK", desc: "Mendukung Google Gemini, GPT-4o, DeepSeek V3, dan Kimi (Moonshot AI) lengkap dengan Guardrails & SOP Accuracy Control" },
+          { name: "OpenAI Realtime WebRTC Voice", desc: "Interaksi suara real-time latensi rendah berbasis WebRTC ephemeral token & SDP GA endpoints" },
+        ],
+      },
+      {
+        icon: "💬",
+        module: "Omnichannel One Inbox, RAG & Agentic CRM/ERP",
+        features: [
+          { name: "Knowledge Base RAG (PDF & pgvector)", desc: "Unggah SOP penjualan, katalog produk, dan FAQ per tenant untuk memperkaya konteks jawaban AI secara akurat" },
+          { name: "AI Active ↔ Human Takeover", desc: "Satu dashboard percakapan WhatsApp, IG, TikTok, Web, dan Telegram dengan ringkasan chat otomatis saat eskalasi ke staf manusia" },
+          { name: "Built-in CRM Pipeline & Mini ERP", desc: "AI otomatis mencatat leads, menjadwalkan demo (Google Calendar/iCal), mengurus split DP, memotong stok, hingga menerbitkan invoice" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "karsatigo-ecommerce",
+    title: "Karsatigo Official — Streetwear E-Commerce & Biteship Logistics",
+    type: "Full Stack",
+    category: "Full Stack",
+    desc: "Platform e-commerce produksi komersial brand streetwear Karsatigo (Laravel 13 & PHP 8.3): Preorder/rilis terbatas, dual payment gateway (Midtrans & Xendit), kalkulasi ongkir & tracking webhook Biteship, Google OAuth, dan proteksi Cloudflare Turnstile.",
+    longDesc:
+      "Platform e-commerce produksi penuh untuk brand streetwear & pakaian kreatif Karsatigo Official (#banggahidupdidesa) oleh Tigo Kreatip yang dibangun dengan Laravel 13 dan PHP 8.3. Mendukung katalog varian ukuran/koleksi, wishlist tersinkronisasi akun, kupon & promosi, proses checkout terproteksi Cloudflare Turnstile dan rate limiting ketat, integrasi pembayaran multi-gateway (Midtrans, Xendit, serta konfirmasi transfer manual), perhitungan ongkir wilayah otomatis + pembuatan pengiriman & pelacakan resi real-time via Biteship Webhook, ulasan produk pasca-pembelian, serta dasbor admin lengkap (keuangan, manajemen pesanan, notifikasi real-time, banner, dan talent).",
+    stack: [
+      "Laravel 13 & PHP 8.3",
+      "Tailwind CSS & Vite",
+      "Biteship Shipping & Webhook API",
+      "Midtrans & Xendit Payment Gateway",
+      "Cloudflare Turnstile Security",
+      "Google OAuth (Laravel Socialite)",
+      "MySQL / Relational DB",
+      "PHPUnit 12 Testing",
+    ],
+    demoUrl: "https://karsatigo.com/",
+    repoUrl: "https://github.com/firstian1000/karsatigo",
+    statusBadge: "Live Commercial Brand",
+    screenshot: "/projects/screenshots/karsatigo-1.webp",
+    screenshots: [
+      "/projects/screenshots/karsatigo-1.webp",
+      "/projects/screenshots/karsatigo-2.webp",
+      "/projects/screenshots/karsatigo-3.webp",
+      "/projects/screenshots/karsatigo-4.webp",
+    ],
+    visuals: [
+      { icon: "👕", gradient: "linear-gradient(135deg, #09090b 0%, #27272a 50%, #52525b 100%)" },
+      { icon: "📦", gradient: "linear-gradient(135deg, #18181b 0%, #3f3f46 50%, #09090b 100%)" },
+      { icon: "🛡️", gradient: "linear-gradient(135deg, #27272a 0%, #09090b 50%, #3f3f46 100%)" },
+    ],
+    featureModules: [
+      {
+        icon: "🛍️",
+        module: "Storefront, Varian Koleksi & Checkout Aman",
+        features: [
+          { name: "Katalog Rilisan Terbatas & Preorder", desc: "Halaman koleksi, varian ukuran/stok, wishlist tersinkronisasi akun, ulasan terverifikasi, dan kupon diskon dinamis" },
+          { name: "Multi-Gateway Payment (Midtrans & Xendit)", desc: "Mendukung pembayaran otomatis via webhook Midtrans & Xendit, pembatalan pembayaran aman, serta konfirmasi transfer manual" },
+          { name: "Keamanan Cloudflare Turnstile & Throttle", desc: "Proteksi anti-bot Turnstile dan rate limiting khusus pada checkout, pelacakan pesanan, serta endpoint webhook" },
+        ],
+      },
+      {
+        icon: "🚚",
+        module: "Otomasi Logistik Biteship & Admin Keuangan",
+        features: [
+          { name: "Biteship Shipping & Verified Webhook", desc: "Cek ongkir wilayah dinamis, pembuatan pickup kurir langsung dari panel admin, serta pembaruan status resi real-time" },
+          { name: "Panel Admin Komprehensif", desc: "Dashboard penjualan, manajemen produk/kategori/banner/promosi, notifikasi pesanan, laporan keuangan, dan modul talent" },
+        ],
+      },
+    ],
+  },
   {
     slug: "alvin-swalayan",
     title: "Alvin Swalayan — Grocery Delivery E-Commerce & Admin POS",
@@ -52,13 +162,15 @@ export const projects: Project[] = [
       "Optimistic UI & BroadcastChannel",
     ],
     demoUrl: "https://ecomerce-swalayan.vercel.app/",
-    screenshot: "/projects/screenshots/alvin-swalayan-1.png",
+    repoUrl: "https://github.com/naufal-angkasah/ecomerce-swalayan",
+    statusBadge: "Live Production",
+    screenshot: "/projects/screenshots/alvin-swalayan-1.webp",
     screenshots: [
-      "/projects/screenshots/alvin-swalayan-1.png",
-      "/projects/screenshots/alvin-swalayan-2.png",
-      "/projects/screenshots/alvin-swalayan-3.png",
-      "/projects/screenshots/alvin-swalayan-4.png",
-      "/projects/screenshots/alvin-swalayan-5.png",
+      "/projects/screenshots/alvin-swalayan-1.webp",
+      "/projects/screenshots/alvin-swalayan-2.webp",
+      "/projects/screenshots/alvin-swalayan-3.webp",
+      "/projects/screenshots/alvin-swalayan-4.webp",
+      "/projects/screenshots/alvin-swalayan-5.webp",
     ],
     visuals: [
       { icon: "🛒", gradient: "linear-gradient(135deg, #E5391B 0%, #C62818 50%, #FF6D00 100%)" },
@@ -143,13 +255,15 @@ export const projects: Project[] = [
       "Vercel Serverless Edge",
     ],
     demoUrl: "https://wimala-land.vercel.app/",
-    screenshot: "/projects/screenshots/wimala-land-1.png",
+    repoUrl: "https://github.com/naufal-angkasah/siteplan-clustert",
+    statusBadge: "Live Production",
+    screenshot: "/projects/screenshots/wimala-land-1.webp",
     screenshots: [
-      "/projects/screenshots/wimala-land-1.png",
-      "/projects/screenshots/wimala-land-2.png",
-      "/projects/screenshots/wimala-land-3.png",
-      "/projects/screenshots/wimala-land-4.png",
-      "/projects/screenshots/wimala-land-5.png",
+      "/projects/screenshots/wimala-land-1.webp",
+      "/projects/screenshots/wimala-land-2.webp",
+      "/projects/screenshots/wimala-land-3.webp",
+      "/projects/screenshots/wimala-land-4.webp",
+      "/projects/screenshots/wimala-land-5.webp",
     ],
     visuals: [
       { icon: "🏡", gradient: "linear-gradient(135deg, #1e3a8a 0%, #2067A1 50%, #1F7D4E 100%)" },
@@ -241,10 +355,64 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "rekap-meteran-air-pdam-wimala-land",
-    title: "Rekap Meteran Air PDAM • Wimala Land",
+    slug: "bylumenia-booking",
+    title: "Bylumenia — Cinematic Wedding & Prewedding Booking System",
     type: "Full Stack",
     category: "Full Stack",
+    desc: "Sistem reservasi sinematik Dark Luxury untuk butik fotografi pernikahan (Semarang, Solo, Yogyakarta): Anti double-booking hold slot 30 menit, kalkulasi DP 30% + kode unik, QRIS, otomasi WhatsApp Fonnte, Google Calendar/iCal, dan Post-Production Tracker.",
+    longDesc:
+      "Bylumenia Booking System mentransformasi formulir reservasi konvensional menjadi ruang temu sinematik bernuansa Obsidian Black & Champagne Gold dengan storytelling video autoplay dan galeri lightbox 'Kisah Kamu'. Dibangun menggunakan Next.js 14 App Router, TypeScript, Prisma ORM, dan Neon Serverless PostgreSQL. Mencakup alur reservasi 3 sesi interaktif dengan mesin anti double-booking (hold slot 30 menit + countdown), kalkulasi DP 30% otomatis + 3 digit unik, integrasi QRIS & rekening bank, unggah bukti transfer, notifikasi WhatsApp otomatis (Fonnte API), ekspor jadwal ke Google Calendar & Apple/Outlook (.ics), serta dasbor kurator PIN-protected lengkap dengan pelacak pasca-produksi foto/video, simulator margin add-on, grafik SVG, dan ekspor Excel/PDF.",
+    stack: [
+      "Next.js 14 (App Router)",
+      "TypeScript",
+      "Prisma ORM & Neon PostgreSQL",
+      "Tailwind CSS & Glassmorphism",
+      "Framer Motion & Confetti",
+      "WhatsApp Automation (Fonnte)",
+      "Google Calendar & iCal (.ics)",
+      "QRIS & Audit Logs",
+      "Vercel Analytics & Speed Insights",
+    ],
+    demoUrl: "https://bylumenia-booking.vercel.app/",
+    repoUrl: "https://github.com/naufal-angkasah/bylumenia-booking",
+    statusBadge: "Live Production",
+    screenshot: "/projects/screenshots/bylumenia-2.webp",
+    screenshots: [
+      "/projects/screenshots/bylumenia-2.webp",
+      "/projects/screenshots/bylumenia-1.webp",
+      "/projects/screenshots/bylumenia-3.webp",
+      "/projects/screenshots/bylumenia-4.webp",
+    ],
+    visuals: [
+      { icon: "💍", gradient: "linear-gradient(135deg, #0a0a0a 0%, #422006 50%, #a16207 100%)" },
+      { icon: "🎬", gradient: "linear-gradient(135deg, #422006 0%, #a16207 50%, #0a0a0a 100%)" },
+      { icon: "✨", gradient: "linear-gradient(135deg, #a16207 0%, #0a0a0a 50%, #422006 100%)" },
+    ],
+    featureModules: [
+      {
+        icon: "🎬",
+        module: "Pengalaman Sinematik & Alur Booking 3 Sesi",
+        features: [
+          { name: "Dark Luxury Glassmorphism & Video Hero", desc: "Latar Obsidian Black (#0A0A0A), aksen Warm Champagne Gold (#D4AF37), video teaser autoplay, dan galeri lightbox terkurasi" },
+          { name: "Mesin Anti Double-Booking (Hold 30 Menit)", desc: "Kalender ketersediaan real-time yang menahan jadwal selama 30 menit + kalkulasi DP 30% dan 3 digit unik otomatis" },
+          { name: "Pembayaran QRIS, Bank & Sinkronisasi Kalender", desc: "Integrasi QRIS, salin rekening 1-klik, unggah bukti DP, konfeti perayaan, serta tombol 1-klik Google Calendar & file .ics" },
+        ],
+      },
+      {
+        icon: "📊",
+        module: "Dasbor Kurator PIN-Protected & Otomasi",
+        features: [
+          { name: "Verifikasi Jadwal & Post-Production Tracker", desc: "Pratinjau bukti transfer zoomable, pelacakan progres editing foto/video, simulator margin add-on, dan grafik donat/batang SVG" },
+          { name: "WhatsApp Fonnte & Audit Trail", desc: "Notifikasi WA otomatis saat hold slot, verifikasi DP, dan dispatch rundown, lengkap dengan ekspor Excel/PDF serta log audit" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "rekap-meteran-air-pdam-wimala-land",
+    title: "Rekap Meteran Air PDAM • Wimala Land",
+    type: "AI & Vision",
+    category: "AI & Data",
     desc: "Aplikasi cerdas pencatatan meteran air PDAM: Deteksi ganda Google Gemini AI Vision (angka hitam m³ & stiker kavling), sinkronisasi real-time Cloud Firestore, skema tarif bertingkat 4-tier & live simulator, cetak stiker A4, dan export Excel.",
     longDesc:
       "Aplikasi web modern pencatatan dan tata kelola konsumsi air PDAM kawasan perumahan Wimala Land berbasis mobile-first PWA dan Web Dashboard Admin yang dibangun dengan React 18, TypeScript, Vite 6, dan Tailwind CSS 3. Menghadirkan teknologi Photo-First Dual Detection berbasis Google Gemini Multimodal Vision API (gemini-3.5-flash-lite, gemini-flash-lite-latest, dan fallback gemini-3.8-flash) yang mampu mendeteksi digit angka hitam meteran kubikasi (m³) sekaligus membaca teks stiker fisik boks meteran (Cluster, Blok, dan Pengguna) hanya dalam 1 jepretan foto. Dilengkapi sinkronisasi data real-time Google Cloud Firestore via event stream WebSocket (onSnapshot) tanpa reload browser, penanganan unit baru otomatis di lapangan, normalisasi pencarian blok pintar, deteksi anomali cerdas (angka mundur & lonjakan pemakaian ekstrem), sistem penyimpanan failover Base64 anti-gagal, panel Super Admin untuk monitoring dan koreksi angka, skema tarif air bertingkat 4-tier dengan simulator kalkulasi interaktif, cetak lembar stiker teks siap print A4 (grid 3 kolom), manajemen akun petugas lapangan (kuota terkontrol 2 worker), import-export spreadsheet Excel (SheetJS), serta proteksi serverless endpoint Vercel dan Firestore Security Rules.",
@@ -262,12 +430,14 @@ export const projects: Project[] = [
       "Canvas Confetti",
     ],
     demoUrl: "https://scan-meteran-wimala.vercel.app/",
-    screenshot: "/projects/screenshots/scan-meteran-1.png",
+    repoUrl: "https://github.com/naufal-angkasah/scan-meteran-wimala",
+    statusBadge: "Live AI Production",
+    screenshot: "/projects/screenshots/scan-meteran-1.webp",
     screenshots: [
-      "/projects/screenshots/scan-meteran-1.png",
-      "/projects/screenshots/scan-meteran-2.png",
-      "/projects/screenshots/scan-meteran-3.png",
-      "/projects/screenshots/scan-meteran-4.png",
+      "/projects/screenshots/scan-meteran-1.webp",
+      "/projects/screenshots/scan-meteran-2.webp",
+      "/projects/screenshots/scan-meteran-3.webp",
+      "/projects/screenshots/scan-meteran-4.webp",
     ],
     visuals: [
       { icon: "💧", gradient: "linear-gradient(135deg, #042f2e 0%, #0d9488 50%, #14b8a6 100%)" },
@@ -336,6 +506,137 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "semarang-survival-guide",
+    title: "Semarang Survival Guide — Language & Culture MALL PWA",
+    type: "PWA & EdTech",
+    category: "Education",
+    desc: "Aplikasi buku saku digital PWA 100% Offline-First untuk riset S3 UNNES: Bilingual ID/EN, 5 modul budaya Semarang, Local Emotional Prosody Speech Engine (6 profil intonasi lokal + dual speed), kuis skenario, Mode Evaluator Pakar (PIN), dan Admin CMS.",
+    longDesc:
+      "Aplikasi buku saku digital berbasis Mobile-Assisted Language Learning (MALL) & Progressive Web App (PWA) 100% Offline-First (Workbox) yang dikembangkan bersama tim riset program Doktoral (S3) Ilmu Pendidikan Bahasa Universitas Negeri Semarang (UNNES) untuk membantu adaptasi sosial-linguistik mahasiswa internasional di Kota Semarang. Dilengkapi Local Emotional Prosody Speech Engine dengan 6 profil intonasi pragmatis lokal (Seruan Angkot, Santun Jawa, Darurat Medis, Pesan Warung, Bertanya Sopan, Santai), pembersihan artefak TTS, kecepatan ganda 1.0x/0.8x, pencarian pintar & bookmark, kuis skenario budaya, Mode Evaluator Dosen/Pakar terproteksi PIN, serta Web Admin CMS interaktif untuk manajemen responden, validator, dan frasa.",
+    stack: [
+      "React & TypeScript",
+      "Vite & Tailwind CSS",
+      "PWA Offline-First (Workbox)",
+      "Local Emotional Prosody Speech Engine",
+      "Bilingual System (ID / EN)",
+      "Admin CMS & Validator Mode",
+      "Vercel",
+    ],
+    demoUrl: "https://language-survival-semarang.vercel.app/",
+    repoUrl: "https://github.com/naufal-angkasah/language-survival-semarang",
+    statusBadge: "Live Research PWA",
+    screenshot: "/projects/screenshots/semarang-survival-1.webp",
+    screenshots: [
+      "/projects/screenshots/semarang-survival-1.webp",
+    ],
+    visuals: [
+      { icon: "🌏", gradient: "linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0284c7 100%)" },
+      { icon: "🔊", gradient: "linear-gradient(135deg, #2563eb 0%, #0284c7 50%, #0d9488 100%)" },
+      { icon: "📱", gradient: "linear-gradient(135deg, #0284c7 0%, #1d4ed8 50%, #1e3a8a 100%)" },
+    ],
+    featureModules: [
+      {
+        icon: "🔊",
+        module: "Local Emotional Prosody Speech Engine & 5 Modul Budaya",
+        features: [
+          { name: "6 Profil Intonasi Pragmatis Lokal", desc: "Sintesis suara emosi lokal (Seruan Angkot, Santun Jawa, Darurat Medis, Pesan Warung, Bertanya Sopan, Santai) + mode kecepatan 1.0x & 0.8x" },
+          { name: "5 Modul Tematik Semarang & Bilingual ID/EN", desc: "Transportasi Trans Semarang, Kuliner & Info Halal, Etiket Jawa, Darurat 112/RSUP Kariadi, dan Culture Shock dengan panduan fonetik" },
+        ],
+      },
+      {
+        icon: "🎓",
+        module: "PWA Offline-First, Kuis Riset & Evaluator CMS",
+        features: [
+          { name: "100% Offline-First PWA", desc: "Pemasangan instan ke homescreen Android/iPhone dengan Workbox cache sehingga tetap berfungsi tanpa kuota internet" },
+          { name: "Mode Pakar PIN & Admin CMS", desc: "Lembar validasi ahli skala 1–5 bintang terproteksi PIN, kuis skenario budaya, dan CMS responden/validator/frasa" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ouners-v2-enterprise",
+    title: "OUNERS v2 Enterprise — 3D Interactive Agency & AI Suite",
+    type: "AI & 3D Web",
+    category: "AI & Data",
+    desc: "Platform web interaktif generasi ke-2 OUNERS dengan 3D GLB Sculpture Viewer (Three.js), simulator live AI Trainer & OUNERS Pulse Inbox, kalkulator ROI/P&L, dan asisten chatbot Google Gemini 3.8 Flash.",
+    longDesc:
+      "Multi-Page SPA kelas enterprise untuk OUNERS System Development and Digital Solution yang menggabungkan visualisasi objek 3D GLB interaktif (Crescent, Star, Realistic Hourglass, Precision Clock Dial berbasis Three.js), Live Workspace Mockup (OUNERS Pulse Inbox & Customer Revenue Dashboard), Interactive Custom AI Trainer Simulator (konfigurasi persona agen, gaya bahasa, dan SOP Knowledge Base), 8 modul CRM/ERP interaktif, configurator paket harga (Core hingga Enterprise), serta Floating OUNERS Digital Assistant bertenaga Google Gemini 3.8 Flash di endpoint Vercel Serverless Function.",
+    stack: [
+      "React & TypeScript",
+      "Vite & Tailwind CSS",
+      "Three.js (3D GLB Viewers)",
+      "Framer Motion",
+      "Google Gemini 3.8 Flash API",
+      "Vercel Serverless Functions",
+    ],
+    demoUrl: "https://ouners-v2.vercel.app/",
+    repoUrl: "https://github.com/naufal-angkasah/ouners-v2",
+    statusBadge: "Live 3D + AI",
+    screenshot: "/projects/screenshots/ouners-v2-1.webp",
+    screenshots: [
+      "/projects/screenshots/ouners-v2-1.webp",
+      "/projects/screenshots/ouners-v2-2.webp",
+    ],
+    visuals: [
+      { icon: "🧊", gradient: "linear-gradient(135deg, #312e81 0%, #4f46e5 50%, #7c3aed 100%)" },
+      { icon: "🤖", gradient: "linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #0ea5e9 100%)" },
+      { icon: "📈", gradient: "linear-gradient(135deg, #0f172a 0%, #312e81 50%, #4f46e5 100%)" },
+    ],
+    featureModules: [
+      {
+        icon: "🧊",
+        module: "Spatial 3D GLB Viewers & Live AI Simulators",
+        features: [
+          { name: "Interactive 3D GLB Models (Three.js)", desc: "Empat model 3D interaktif drag-to-rotate (Crescent, Star, Hourglass, Clock Dial) terintegrasi mulus pada tiap halaman solusi" },
+          { name: "Custom AI Trainer & Pulse Inbox Simulator", desc: "Pengunjung dapat mencoba merancang persona AI Agent, SOP Knowledge Base, dan fitur Take Over percakapan secara langsung" },
+          { name: "Gemini 3.8 Flash Assistant & WA Summary", desc: "Chatbot serverless dengan kalkulator estimasi paket otomatis yang merangkum kebutuhan klien langsung ke WhatsApp" },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "simpul-academy",
+    title: "Simpul Academy — Academic Publication & AI Title Generator",
+    type: "Full Stack",
+    category: "Full Stack",
+    desc: "Platform produksi resmi CV Simpul Project Academy (domain .pro): Layanan konversi skripsi ke jurnal SINTA/Scopus, Generator Ide Judul Jurnal berbasis Google Genkit & Gemini AI, order terintegrasi WhatsApp, dan SEO JSON-LD lengkap.",
+    longDesc:
+      "Platform web resmi CV Simpul Project Academy (NIB terdaftar, Banda Aceh) yang dibangun dengan Next.js 15 App Router, TypeScript, Tailwind CSS, Shadcn/Radix UI, Framer Motion, dan Google Genkit AI (`@genkit-ai/googleai`). Menyediakan katalog layanan akademik lengkap (konversi skripsi/tesis ke jurnal, academic proofreading ID/EN, pendampingan publikasi SINTA 1–6 & Scopus Q1–Q4), alat bantu AI Generator Ide Judul Jurnal otomatis, bar jaringan mitra strategis, portal artikel ilmiah, formulir order terintegrasi WhatsApp, serta optimasi SEO tingkat produksi (Google Search Console verification, JSON-LD, dynamic sitemap & robots.txt).",
+    stack: [
+      "Next.js 15 (App Router)",
+      "TypeScript & Tailwind CSS",
+      "Google Genkit & Gemini AI",
+      "Radix UI & Shadcn UI",
+      "Framer Motion & Embla Carousel",
+      "SEO JSON-LD & Dynamic Sitemap",
+      "Vercel",
+    ],
+    demoUrl: "https://www.simpulacademy.pro/",
+    repoUrl: "https://github.com/naufal-angkasah/tes-studio",
+    statusBadge: "Live Production (.pro)",
+    screenshot: "/projects/screenshots/simpul-academy-2.webp",
+    screenshots: [
+      "/projects/screenshots/simpul-academy-2.webp",
+      "/projects/screenshots/simpul-academy-1.webp",
+    ],
+    visuals: [
+      { icon: "🎓", gradient: "linear-gradient(135deg, #0f172a 0%, #1e40af 50%, #0284c7 100%)" },
+      { icon: "📝", gradient: "linear-gradient(135deg, #1e40af 0%, #0284c7 50%, #0ea5e9 100%)" },
+      { icon: "✨", gradient: "linear-gradient(135deg, #0284c7 0%, #0f172a 50%, #1e40af 100%)" },
+    ],
+    featureModules: [
+      {
+        icon: "✨",
+        module: "Google Genkit AI Tools & Layanan Publikasi Ilmiah",
+        features: [
+          { name: "AI Generator Ide Judul Jurnal", desc: "Didukung Google Genkit & Gemini API untuk membantu peneliti merumuskan judul artikel ilmiah terpublikasi" },
+          { name: "Layanan Akademik & Direct Order WA", desc: "Katalog layanan konversi skripsi, proofreading, pendampingan SINTA/Scopus, dan pengiriman draf langsung via WhatsApp" },
+          { name: "Technical SEO & Partner Ecosystem", desc: "Verifikasi Google Search Console, JSON-LD terstruktur, sitemap dinamis, serta integrasi 5 mitra akademik strategis" },
+        ],
+      },
+    ],
+  },
+  {
     slug: "roti-manis-bahagia",
     title: "Roti Manis Bahagia",
     type: "Full Stack",
@@ -345,13 +646,15 @@ export const projects: Project[] = [
       "Website e-commerce & katalog toko roti modern 'Roti Manis Bahagia' (Artisan Bakery & Pastry) yang dibangun dengan Svelte 5 (Runes) dan SvelteKit 2. Dilengkapi sistem pemesanan otomatis via WhatsApp (One-Click Order), formulir kustom kue (Custom Cake Builder) dengan live order preview, pencarian & filter reaktif, integrasi Google Maps, jam buka toko real-time, serta antarmuka elegan berkinerja tinggi (0 error, 0 warning).",
     stack: ["Svelte 5 (Runes)", "SvelteKit 2", "TypeScript", "Tailwind CSS v4", "Vite 8", "WhatsApp API", "Vercel"],
     demoUrl: "https://tokoroti-rho.vercel.app/",
-    screenshot: "/projects/screenshots/roti-manis-1.png",
+    repoUrl: "https://github.com/naufal-angkasah/nama1",
+    statusBadge: "Live Production",
+    screenshot: "/projects/screenshots/roti-manis-1.webp",
     screenshots: [
-      "/projects/screenshots/roti-manis-1.png",
-      "/projects/screenshots/roti-manis-2.png",
-      "/projects/screenshots/roti-manis-3.png",
-      "/projects/screenshots/roti-manis-4.png",
-      "/projects/screenshots/roti-manis-5.png",
+      "/projects/screenshots/roti-manis-1.webp",
+      "/projects/screenshots/roti-manis-2.webp",
+      "/projects/screenshots/roti-manis-3.webp",
+      "/projects/screenshots/roti-manis-4.webp",
+      "/projects/screenshots/roti-manis-5.webp",
     ],
     visuals: [
       { icon: "🍞", gradient: "linear-gradient(135deg, #451a03 0%, #78350f 50%, #b45309 100%)" },
@@ -412,10 +715,58 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "ouners-brand-web",
+    title: "OUNERS Brand Web (v1) — Digital Partner Showcase",
+    type: "Web Dev",
+    category: "Web Dev",
+    desc: "Website korporat & katalog layanan software house OUNERS (Deep Nebula Dark/Light Mode, Three.js, Bento UI, perbandingan fitur AI, dan katalog paket 2026).",
+    longDesc:
+      "Website profil dan etalase produk resmi generasi pertama OUNERS — Your Integrated Digital Partner (System Development and Digital Solution). Dibangun menggunakan React, TypeScript, Vite, Three.js, Framer Motion, dan Tailwind CSS dengan desain SoftSync/Nova Glass/Bento UI berfitur Dark & Light mode, matriks perbandingan AI Sales CRM, toggle harga bulanan/tahunan, mockup WhatsApp & ERP 6 tahap, serta integrasi 8 live deployed portfolio showcase.",
+    stack: ["React & TypeScript", "Vite", "Three.js", "Framer Motion", "Tailwind CSS", "Vercel"],
+    demoUrl: "https://ouners-brand.vercel.app/",
+    repoUrl: "https://github.com/naufal-angkasah/Ouners-brand",
+    statusBadge: "Live Production",
+    screenshot: "/projects/screenshots/ouners-brand-1.webp",
+    screenshots: [
+      "/projects/screenshots/ouners-brand-1.webp",
+      "/projects/screenshots/ouners-brand-2.webp",
+    ],
+    visuals: [
+      { icon: "🌌", gradient: "linear-gradient(135deg, #020617 0%, #1e1b4b 50%, #312e81 100%)" },
+      { icon: "⚡", gradient: "linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0284c7 100%)" },
+      { icon: "💎", gradient: "linear-gradient(135deg, #0f172a 0%, #0284c7 50%, #1e1b4b 100%)" },
+    ],
+  },
+  {
+    slug: "playcourt-telkom",
+    title: "PlayCourt — Telkom Indonesia PaaS Landing Page",
+    type: "Web Dev",
+    category: "Web Dev",
+    desc: "Landing page resmi platform PaaS PlayCourt (Divisi Digital Infrastructure & Security PT Telkom Indonesia) yang dibangun saat magang Kampus Merdeka menggunakan Vue.js 3, Docker & Kubernetes.",
+    longDesc:
+      "Proyek pengembangan antarmuka dan landing page platform Platform-as-a-Service (PaaS) PlayCourt milik Divisi Digital Service PT Telekomunikasi Indonesia (Telkom Indonesia) selama program magang Full Stack Engineer Intern (Kampus Merdeka Batch 5). Dibangun dengan Vue.js 3, BootstrapVue 3, Vue Router, konfigurasi container Docker & Kubernetes (`k8s`), serta unit testing Jest.",
+    stack: ["Vue.js 3", "BootstrapVue 3", "Vue Router", "Docker & Kubernetes", "Jest", "Netlify"],
+    demoUrl: "https://playcourt.netlify.app/",
+    repoUrl: "https://github.com/naufal-angkasah/cv-simpul-project-academy",
+    statusBadge: "Telkom Intern Project",
+    screenshot: "/projects/screenshots/playcourt-live-1.webp",
+    screenshots: [
+      "/projects/screenshots/playcourt-live-1.webp",
+      "/projects/screenshots/playcourt.jpg",
+      "/projects/screenshots/playcourt-2.webp",
+      "/projects/screenshots/playcourt-3.webp",
+    ],
+    visuals: [
+      { icon: "☁️", gradient: "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #ef4444 100%)" },
+      { icon: "🐳", gradient: "linear-gradient(135deg, #0c4a6e 0%, #0284c7 50%, #38bdf8 100%)" },
+      { icon: "🚀", gradient: "linear-gradient(135deg, #1e293b 0%, #dc2626 50%, #0284c7 100%)" },
+    ],
+  },
+  {
     slug: "kawaii-animal-sticker-studio",
     title: "Kawaii Animal Sticker Studio",
-    type: "Full Stack",
-    category: "Full Stack",
+    type: "AI & Generative",
+    category: "AI & Data",
     desc: "Studio pembuat stiker hewan kawaii otomatis bertenaga AI Gemini.",
     longDesc:
       "Aplikasi web full-stack pembuat stiker hewan lucu (Kawaii Animal Sticker Studio) bertenaga AI Google Gemini. Dilengkapi generator multi-model, fallback vektor SVG otomatis, pilihan palet warna estetis, tema kustom, manajemen riwayat lokal, serta ekspor tunggal & paket ZIP.",
@@ -473,13 +824,14 @@ export const projects: Project[] = [
   {
     slug: "kokorof-reviewer-cv-v2",
     title: "Kokorof Reviewer CV v2",
-    type: "Full Stack",
-    category: "Full Stack",
+    type: "AI & Career",
+    category: "AI & Data",
     desc: "ATS Resume Scanner & AI Career Co-Pilot bertenaga AI untuk analisis CV kandidat.",
     longDesc:
       "Aplikasi web full-stack ATS Resume Scanner & AI Career Co-Pilot. Mampu menganalisis kesesuaian CV dengan kualifikasi pekerjaan, mendeteksi kata kunci ATS, memberikan saran perbaikan format, serta rekomendasi jalur belajar interaktif. (Link Utama: AI Studio, Link Alternatif: Vercel).",
-    stack: ["Next.js", "TypeScript", "AI Engine", "Tailwind CSS", "Vercel"],
+    stack: ["Next.js", "TypeScript", "Gemini 2.5 Flash AI", "Tailwind CSS", "Vercel"],
     demoUrl: "https://kokorof-reviewer-cv.ai.studio",
+    repoUrl: "https://github.com/naufal-angkasah/koko-reviewer-cv-v2",
     screenshot: "/projects/screenshots/koko-reviewer-cv-v2-1.jpg",
     screenshots: [
       "/projects/screenshots/koko-reviewer-cv-v2-1.jpg",
@@ -528,11 +880,12 @@ export const projects: Project[] = [
     title: "Essensia Koffie App",
     type: "Full Stack",
     category: "Full Stack",
-    desc: "Sistem aplikasi web manajemen pesanan & inventaris Essensia Koffie.",
+    desc: "Sistem aplikasi web manajemen pesanan QR Code meja, POS kasir & inventaris Essensia Koffie (Laravel + Docker).",
     longDesc:
-      "Aplikasi web Full-Stack untuk pengelolaan kedai kopi Essensia Koffie. Mencakup sistem autentikasi pengguna/kasir, antarmuka pemesanan menu interaktif, pelacakan pesanan, serta manajemen inventaris bahan dan transaksi.",
-    stack: ["Node.js", "React", "Express", "Authentication", "Render"],
+      "Aplikasi web Full-Stack berbasis Laravel (PHP 8.3) dan Docker untuk pengelolaan kedai kopi Essensia Koffie. Mencakup pemesanan mandiri berbasis QR Code per meja, layar POS Kasir, pembayaran QRIS Midtrans & tunai, notifikasi suara Bahasa Indonesia (Web Audio API & TTS), cetak struk termal, dashboard analitik, serta ekspor pembukuan CSV/Excel.",
+    stack: ["Laravel & PHP 8.3", "Tailwind CSS & Vite", "Midtrans QRIS", "Web Audio TTS", "Docker", "Render"],
     demoUrl: "https://essensia-koffie.onrender.com/login",
+    repoUrl: "https://github.com/naufal-angkasah/pos-caffe",
     screenshot: "/projects/screenshots/essensia-koffie-showcase-1.jpg",
     screenshots: [
       "/projects/screenshots/essensia-koffie-showcase-1.jpg",
@@ -625,9 +978,16 @@ export const projects: Project[] = [
     desc: "Sistem Kasir & Point of Sale (POS) Cafe interaktif berbasis web.",
     longDesc:
       "Aplikasi web Point of Sale (POS) interaktif untuk pengelolaan transaksi cafe dan restoran. Dilengkapi fitur manajemen menu, kalkulasi transaksi real-time, cetak struk digital, serta pencatatan stok dan laporan penjualan.",
-    stack: ["React", "TypeScript", "POS Engine", "Tailwind CSS", "Vercel"],
+    stack: ["React", "TypeScript", "POS Engine", "Gemini AI", "Tailwind CSS", "Vercel"],
     demoUrl: "https://kasir-cafe-iota.vercel.app/",
+    repoUrl: "https://github.com/naufal-angkasah/kasir-cafe",
     screenshot: "/projects/screenshots/kasir-cafe.jpg",
+    screenshots: [
+      "/projects/screenshots/kasir-cafe.jpg",
+      "/projects/screenshots/kasir-cafe-2.jpg",
+      "/projects/screenshots/kasir-cafe-3.jpg",
+      "/projects/screenshots/kasir-cafe-4.jpg",
+    ],
     visuals: [
       { icon: "☕", gradient: "linear-gradient(135deg, #451a03 0%, #78350f 50%, #9a3412 100%)" },
       { icon: "🛒", gradient: "linear-gradient(135deg, #78350f 0%, #9a3412 50%, #451a03 100%)" },
@@ -672,6 +1032,7 @@ export const projects: Project[] = [
       "Dashboard analytics dan sistem pemantauan data terpadu untuk Daerah Pemilihan Jatim VII serta koordinasi kegiatan Senayan. Menyajikan visualisasi data real-time, peta persebaran lokasi program, grafik tren giat, dan rekapitulasi data aspirasi.",
     stack: ["Next.js", "React", "Data Analytics", "Interactive Map", "Vercel"],
     demoUrl: "https://dashboard-monitor-dapil-dan-giat-se.vercel.app/",
+    repoUrl: "https://github.com/naufal-angkasah/dashboard-monitor-dapil-dan-giat-senayan",
     screenshot: "/projects/screenshots/dapil-giat-senayan-1.jpg",
     screenshots: [
       "/projects/screenshots/dapil-giat-senayan-1.jpg",
@@ -737,6 +1098,7 @@ export const projects: Project[] = [
       "Sistem portal monitoring berbasis geo-intelligence untuk agregasi data aspirasi masyarakat, presensi digital kegiatan Senayan, sinkronisasi otomatis Google Sheets API (cron 15 menit), generator link & QR absen, serta overlay demografis peta Jawa Timur.",
     stack: ["Next.js", "TypeScript", "Google Sheets API", "Geo-Intelligence", "Vercel"],
     demoUrl: "https://portal-monitoring-dapil-jatim.vercel.app/",
+    repoUrl: "https://github.com/naufal-angkasah/portal-monitoring-dapil-jatim",
     screenshot: "/projects/screenshots/portal-dapil-jatim-1.jpg",
     screenshots: [
       "/projects/screenshots/portal-dapil-jatim-1.jpg",
@@ -760,6 +1122,7 @@ export const projects: Project[] = [
       "Aplikasi web manajemen & pemantauan program bantuan aspirasi masyarakat (Pacitan, Ponorogo, Trenggalek, Magetan, Ngawi). Dilengkapi autentikasi multi-role (Admin/Pimpinan), pemetaan titik koordinat program, analisis statistik, serta filter komisi.",
     stack: ["Next.js", "TypeScript", "Analytics", "Leaflet Map", "Vercel"],
     demoUrl: "https://dashboard-monitoring-program-dapil.vercel.app/",
+    repoUrl: "https://github.com/naufal-angkasah/Dashboard-Monitoring-Program-Dapil",
     screenshot: "/projects/screenshots/monitoring-program-dapil-1.jpg",
     screenshots: [
       "/projects/screenshots/monitoring-program-dapil-1.jpg",
@@ -783,6 +1146,7 @@ export const projects: Project[] = [
       "Sistem dashboard monitoring nasional skala besar untuk tracking laporan dan presensi digital kegiatan Senayan. Dilengkapi generator QR/Link presensi otomatis ke Firestore & Google Sheets, audit presensi konstituen, dan filter kategori kegiatan.",
     stack: ["Next.js", "TypeScript", "Firebase Firestore", "Google Sheets", "Vercel"],
     demoUrl: "https://dashboard-monitoring-giat-nasional.vercel.app/",
+    repoUrl: "https://github.com/naufal-angkasah/Dashboard-Monitoring-Giat-Nasional-Senayan",
     screenshot: "/projects/screenshots/monitoring-giat-nasional-1.jpg",
     screenshots: [
       "/projects/screenshots/monitoring-giat-nasional-1.jpg",
@@ -797,6 +1161,47 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "ns3-csma-ca-simulation",
+    title: "Analisis Performa CSMA/CA NS-3 (Skripsi S1)",
+    type: "Network Research",
+    category: "Network Security",
+    desc: "Simulasi protokol jaringan nirkabel CSMA/CA (1-Persistent, p-Persistent, n-Persistent) menggunakan NS-3 (C++) dengan pipeline analisis metrik QoS Python (Throughput, Delay, Jitter, PDR, Packet Loss).",
+    longDesc:
+      "Proyek riset Skripsi S1 Informatika Universitas Syiah Kuala berupa pemodelan topologi grid jaringan CSMA/CA (1-persistent, p-persistent, n-persistent, serta skenario wired/wireless) di Network Simulator 3 (NS-3) berbasis C++. Dilengkapi skrip Python otomatis untuk mengekstrak file trace FlowMonitor XML dan Wireshark PCAP menjadi grafik komparasi metrik QoS (Throughput, End-to-End Delay, Jitter, Packet Delivery Ratio, dan Packet Loss) serta visualisasi animasi paket NetAnim.",
+    stack: ["C++ (NS-3 Simulator)", "Python QoS Analytics", "CSMA/CA Protocol", "Wireshark PCAP", "NetAnim"],
+    repoUrl: "https://github.com/naufal-angkasah/naufalCsma",
+    statusBadge: "Thesis Research",
+    screenshot: "/projects/screenshots/ns3-csma-1.webp",
+    screenshots: [
+      "/projects/screenshots/ns3-csma-1.webp",
+      "/projects/screenshots/ns3-csma-2.webp",
+      "/projects/screenshots/ns3-csma-3.webp",
+      "/projects/screenshots/ns3-csma-4.webp",
+      "/projects/screenshots/ns3-csma-5.webp",
+    ],
+    visuals: [
+      { icon: "📡", gradient: "linear-gradient(135deg, #0f172a 0%, #0e7490 50%, #06b6d4 100%)" },
+      { icon: "📊", gradient: "linear-gradient(135deg, #0e7490 0%, #06b6d4 50%, #0f172a 100%)" },
+      { icon: "🔬", gradient: "linear-gradient(135deg, #06b6d4 0%, #0f172a 50%, #0e7490 100%)" },
+    ],
+  },
+  {
+    slug: "sgu-multi-campus-soc-dashboard",
+    title: "SGU Multi-Campus SOC Alert Dashboard",
+    type: "Cybersecurity SOC",
+    category: "Network Security",
+    desc: "Dashboard pemantauan dan penyelesaian insiden keamanan lintas kampus (SGU / Pradita) berbasis Next.js, Prisma ORM, PostgreSQL, dan ClickHouse log analytics.",
+    longDesc:
+      "Aplikasi web Security Operations Center (SOC) untuk memantau log ancaman siber bervolume tinggi lintas institusi kampus. Menggunakan arsitektur dual-engine: ClickHouse untuk penyimpanan & kueri analitik log keamanan skala besar secara cepat, dipadukan dengan PostgreSQL + Prisma ORM untuk manajemen akun analis per kampus (`Kampus`, `User`) dan pelacakan status penyelesaian alert (`SolvedAlert`) yang dijalankan dalam container Docker Compose.",
+    stack: ["Next.js & TypeScript", "ClickHouse Analytics", "Prisma ORM & PostgreSQL", "Docker Compose", "Tailwind CSS", "SOC Threat Monitoring"],
+    statusBadge: "SOC Research App",
+    visuals: [
+      { icon: "🚨", gradient: "linear-gradient(135deg, #450a0a 0%, #991b1b 50%, #0f172a 100%)" },
+      { icon: "🛡️", gradient: "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #991b1b 100%)" },
+      { icon: "⚡", gradient: "linear-gradient(135deg, #991b1b 0%, #0f172a 50%, #1e3a8a 100%)" },
+    ],
+  },
+  {
     slug: "esthetico-derma-institute-security",
     title: "Esthetico Derma Institute Security",
     type: "Network Security",
@@ -805,7 +1210,7 @@ export const projects: Project[] = [
     longDesc:
       "Pengujian keamanan web (Web Penetration Testing & Vulnerability Assessment) serta perbaikan kerentanan sistem pada platform Esthetico Derma Institute — institusi pelatihan kedokteran estetika terakreditasi Kemenkes RI & CIBTAC UK. Menjamin perlindungan data alumni, pendaftaran masterclass, dan katalog kursus medis.",
     stack: ["Web Security", "Penetration Testing", "Vulnerability Patching", "OWASP", "Security Audit"],
-    demoUrl: "https://estheticodermainstitute.outlookuniverse.space/",
+    statusBadge: "Security Audit Case Study",
     screenshot: "/projects/screenshots/esthetico-derma-1.jpg",
     screenshots: [
       "/projects/screenshots/esthetico-derma-1.jpg",
@@ -821,15 +1226,72 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "kokorof-reviewer-cv-v1",
-    title: "Kokorof Reviewer CV v1",
+    slug: "bmlp-machine-learning-pipeline",
+    title: "Dicoding BMLP — Clustering & Classification ML Pipeline",
+    type: "Machine Learning",
+    category: "AI & Data",
+    desc: "Pipeline end-to-end Machine Learning (Unsupervised Clustering dengan PCA + Supervised Classification Decision Tree & Random Forest dengan hyperparameter tuning).",
+    longDesc:
+      "Proyek submission akhir Dicoding 'Belajar Machine Learning untuk Pemula' yang membangun pipeline analitik end-to-end menggunakan Python dan Jupyter Notebook: pra-pemrosesan data, reduksi dimensi PCA, segmentasi Clustering beserta evaluasi metrik & inverse transform, dilanjutkan pelatihan model Klasifikasi (Decision Tree & Random Forest) dengan hyperparameter tuning dan persistensi model `.h5`.",
+    stack: ["Python", "Scikit-Learn", "PCA & Clustering", "Random Forest & Decision Tree", "Jupyter Notebook"],
+    statusBadge: "ML Pipeline & Models",
+    visuals: [
+      { icon: "🧠", gradient: "linear-gradient(135deg, #1e1b4b 0%, #4338ca 50%, #06b6d4 100%)" },
+      { icon: "📊", gradient: "linear-gradient(135deg, #4338ca 0%, #06b6d4 50%, #10b981 100%)" },
+      { icon: "⚙️", gradient: "linear-gradient(135deg, #06b6d4 0%, #1e1b4b 50%, #4338ca 100%)" },
+    ],
+  },
+  {
+    slug: "teman-tumbuh-web",
+    title: "Teman Tumbuh Web Platform",
     type: "Full Stack",
     category: "Full Stack",
+    desc: "Platform web komunitas dan pengembangan diri 'Teman Tumbuh' berbasis Next.js, TypeScript, Framer Motion, dan Tailwind CSS dengan halaman profil member interaktif.",
+    longDesc:
+      "Pengembangan antarmuka web modern dan arsitektur front-end platform komunitas Teman Tumbuh ('Lingkungan yang tepat bisa mengubah segalanya') menggunakan Next.js App Router, React Compiler, TypeScript, Tailwind CSS, dan Framer Motion, dilengkapi halaman autentikasi, profil member dengan visual mockup khusus, serta rancangan backend Laravel + React Query + Recharts.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Laravel Backend Draft"],
+    repoUrl: "https://github.com/TemanTumbuh/TemanTumbuhWeb",
+    statusBadge: "GitHub Repository",
+    screenshot: "/projects/screenshots/teman-tumbuh-1.webp",
+    screenshots: [
+      "/projects/screenshots/teman-tumbuh-1.webp",
+      "/projects/screenshots/teman-tumbuh-2.webp",
+      "/projects/screenshots/teman-tumbuh-3.webp",
+    ],
+    visuals: [
+      { icon: "🌱", gradient: "linear-gradient(135deg, #064e3b 0%, #059669 50%, #34d399 100%)" },
+      { icon: "🤝", gradient: "linear-gradient(135deg, #059669 0%, #34d399 50%, #064e3b 100%)" },
+      { icon: "✨", gradient: "linear-gradient(135deg, #14532d 0%, #16a34a 50%, #064e3b 100%)" },
+    ],
+  },
+  {
+    slug: "bpma-online-exam-platform",
+    title: "BPMA Online Examination Platform",
+    type: "Full Stack",
+    category: "Full Stack",
+    desc: "Platform ujian daring & manajemen konten berbasis Laravel + Inertia.js + Vue 3 (TypeScript) dengan autentikasi Sanctum dan dasbor admin dinamis.",
+    longDesc:
+      "Aplikasi Single Page Application (SPA) ujian online untuk BPMA yang menggabungkan kehandalan backend Laravel (Sanctum Auth) dengan antarmuka reaktif Inertia.js, Vue 3, TypeScript, Vuex, SweetAlert2, dan Tailwind CSS. Dilengkapi manajemen kategori ujian, pengguna, dan panel admin terpusat.",
+    stack: ["Laravel & Sanctum", "Vue.js 3 & TypeScript", "Inertia.js", "Tailwind CSS", "SweetAlert2"],
+    repoUrl: "https://github.com/naufal-angkasah/tesbpma",
+    statusBadge: "GitHub Repository",
+    visuals: [
+      { icon: "📝", gradient: "linear-gradient(135deg, #1e3a8a 0%, #0284c7 50%, #0f172a 100%)" },
+      { icon: "🖥️", gradient: "linear-gradient(135deg, #0284c7 0%, #0f172a 50%, #1e3a8a 100%)" },
+      { icon: "🔐", gradient: "linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%)" },
+    ],
+  },
+  {
+    slug: "kokorof-reviewer-cv-v1",
+    title: "Kokorof Reviewer CV v1",
+    type: "AI & Career",
+    category: "AI & Data",
     desc: "ATS Resume Scanner & AI Career Co-Pilot generasi pertama.",
     longDesc:
       "Aplikasi web versi awal dari Kokorof Reviewer CV. Membantu pelamar kerja menguji skor ATS resume mereka, memverifikasi ketersediaan elemen kunci CV, serta memberikan rekomendasi perbaikan sebelum melamar kerja.",
     stack: ["React", "JavaScript", "ATS Evaluator", "Vercel"],
     demoUrl: "https://reviewer-cv-v1.vercel.app/",
+    repoUrl: "https://github.com/naufal-angkasah/Reviewer-cv-v1",
     screenshot: "/projects/screenshots/reviewer-cv-v1.jpg",
     visuals: [
       { icon: "📋", gradient: "linear-gradient(135deg, #312e81 0%, #3730a3 50%, #4338ca 100%)" },
@@ -871,11 +1333,29 @@ export const projects: Project[] = [
       "Environment laboratorium pengujian untuk eksperimen komponen UI modular, pengujian integrasi widget, serta pengujian logika antarmuka sebelum diimplementasikan pada aplikasi skala besar.",
     stack: ["React", "JavaScript", "Modular UI", "Vercel"],
     demoUrl: "https://tes-modul-aja.vercel.app/",
+    repoUrl: "https://github.com/naufal-angkasah/tes-modul-aja",
     screenshot: "/projects/screenshots/tes-modul.jpg",
     visuals: [
       { icon: "🧩", gradient: "linear-gradient(135deg, #581c87 0%, #6b21a8 50%, #7e22ce 100%)" },
       { icon: "⚡", gradient: "linear-gradient(135deg, #6b21a8 0%, #7e22ce 50%, #581c87 100%)" },
       { icon: "🛠️", gradient: "linear-gradient(135deg, #7e22ce 0%, #581c87 50%, #6b21a8 100%)" },
+    ],
+  },
+  {
+    slug: "zaitun-ludni-creative-portfolio",
+    title: "Zaitun Ludni — Creative Portfolio",
+    type: "Web Dev",
+    category: "Web Dev",
+    desc: "Website portofolio kreatif personal berbasis React, Vite, dan React Router dengan navigasi multi-halaman ringan dan responsif.",
+    longDesc:
+      "Website portofolio kreatif yang dirancang untuk menampilkan profil, karya, dan layanan Zaitun Ludni dengan performa bundling super cepat menggunakan React + Vite + React Router DOM.",
+    stack: ["React", "Vite", "React Router", "JavaScript", "Responsive UI"],
+    repoUrl: "https://github.com/naufal-angkasah/ai-portofolio",
+    statusBadge: "GitHub Repository",
+    visuals: [
+      { icon: "🎨", gradient: "linear-gradient(135deg, #4c1d95 0%, #7c3aed 50%, #c084fc 100%)" },
+      { icon: "✨", gradient: "linear-gradient(135deg, #7c3aed 0%, #c084fc 50%, #4c1d95 100%)" },
+      { icon: "🌐", gradient: "linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #7c3aed 100%)" },
     ],
   },
 
@@ -888,7 +1368,9 @@ export const projects: Project[] = [
     desc: "Aplikasi web pembelajaran ekoliterasi & pemahaman spiritual siklus hidrologi.",
     longDesc:
       "Aplikasi web e-modul ECOLITERATION untuk pembelajaran pemahaman spiritual siklus hidrologi terintegrasi ayat Al-Qur'an (Tahun 2024). Bertujuan menyadarkan pentingnya konservasi air dan penerapannya dalam kehidupan sehari-hari. Dibangun menggunakan Vue.js, arsitektur REST API, dan pengelolaan data tidak terstruktur (unstructured data).",
-    stack: ["Vue.js", "JavaScript", "REST API", "Full Stack", "Problem Solving"],
+    stack: ["Vue.js", "JavaScript", "REST API", "MongoDB", "Full Stack"],
+    repoUrl: "https://github.com/naufal-angkasah/Siklus-Hidrologi",
+    statusBadge: "GitHub Repository",
     screenshot: "/projects/screenshots/ecoliteration-1.jpg",
     screenshots: [
       "/projects/screenshots/ecoliteration-1.jpg",
@@ -937,6 +1419,7 @@ export const projects: Project[] = [
     longDesc:
       "Konfigurasi lengkap server SOC Lab di Swiss German University. Meliputi setup Virtual Machines, alokasi jaringan, dan integrasi tools keamanan: Wazuh untuk threat detection, Zabbix untuk monitoring, Splunk untuk log analysis, Iris untuk incident response, dan Honeypots untuk threat intelligence. Semua berjalan di environment Linux.",
     stack: ["Wazuh", "Splunk", "Zabbix", "Honeypots", "Linux", "Redis"],
+    statusBadge: "Lab Infrastructure",
     visuals: [
       { icon: "🛡️", gradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)" },
       { icon: "🖥️", gradient: "linear-gradient(135deg, #0f3460 0%, #1a1a2e 50%, #16213e 100%)" },
@@ -952,6 +1435,7 @@ export const projects: Project[] = [
     longDesc:
       "Script dan tool kustom untuk melakukan vulnerability assessment pada aplikasi web. Mendeteksi kerentanan umum seperti SQL injection, Cross-Site Scripting (XSS), dan konfigurasi keamanan yang lemah. Dibangun mengikuti standar OWASP Top 10 dan best practices penetration testing.",
     stack: ["Python", "PenTest", "OWASP", "Security Scanning"],
+    statusBadge: "Security CLI Tool",
     visuals: [
       { icon: "🔍", gradient: "linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 50%, #1a1a3e 100%)" },
       { icon: "🐞", gradient: "linear-gradient(135deg, #2d1b4e 0%, #1a1a3e 50%, #1a0a2e 100%)" },
@@ -959,15 +1443,33 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "web-absensi-sekolah",
+    title: "Web Absensi Sekolah Full-Stack (3 Role)",
+    type: "Education",
+    category: "Education",
+    desc: "Aplikasi presensi sekolah berbasis web dengan 3 peran (Admin, Guru/Dosen, dan Siswa) menggunakan Express.js + bcryptjs dan React + Vite.",
+    longDesc:
+      "Sistem absensi sekolah full-stack yang dibangun sebagai proyek praktik pemrograman web bersama siswa MAN 1 Banda Aceh. Memisahkan arsitektur REST API backend (Express.js & hashing password bcryptjs) dengan frontend SPA (React + Vite + React Router) untuk 3 hak akses peran: Admin, Guru, dan Siswa.",
+    stack: ["React & Vite", "Express.js", "bcryptjs Auth", "React Router", "REST API"],
+    statusBadge: "Teaching Project",
+    visuals: [
+      { icon: "🏫", gradient: "linear-gradient(135deg, #065f46 0%, #0d9488 50%, #0284c7 100%)" },
+      { icon: "✅", gradient: "linear-gradient(135deg, #0d9488 0%, #0284c7 50%, #065f46 100%)" },
+      { icon: "📋", gradient: "linear-gradient(135deg, #0284c7 0%, #065f46 50%, #0d9488 100%)" },
+    ],
+  },
+  {
     slug: "naufal-angkasah-portfolio",
-    title: "Naufal Angkasah — Portfolio",
+    title: "Naufal Angkasah — Deep Ocean Portfolio",
     type: "Web Dev",
     category: "Web Dev",
-    desc: "Website portfolio personal berdesain premium dengan tema deep ocean & glassmorphism.",
+    desc: "Website portfolio personal bertema penyelaman laut dalam dengan 60-frame scroll image sequence, Live Depth HUD, bioluminescent particles, dan custom cursor gurita.",
     longDesc:
-      "Website portfolio pribadi yang dibangun dengan Next.js 16 & TypeScript. Menampilkan karya nyata di bidang Full Stack Web Development, Network Security, dan Systems Engineering. Dilengkapi animasi 3D Orb interaktif, custom cursor gurita, efek glassmorphism & claymorphism, section sertifikasi dengan lightbox PDF, featured projects dengan screenshot asli, dan dark mode premium yang fully responsive.",
-    stack: ["Next.js", "TypeScript", "Framer Motion", "Tailwind CSS", "Vercel"],
+      "Website portfolio pribadi generasi terbaru yang dibangun dengan Next.js 16 & TypeScript. Menampilkan 35+ karya nyata di bidang AI & Data, Full Stack Enterprise, Web Development, Network Security, dan Education. Dilengkapi latar belakang Deep Ocean Scroll-Driven Image Sequence (60 frame WebP dari zona Sunlight 0m hingga Hadal Trench 6.500m), Live Depth Telemetry HUD, partikel plankton bioluminesen, habitat hewan laut dalam, custom cursor gurita, efek glassmorphism & claymorphism, serta optimasi performa 60 FPS.",
+    stack: ["Next.js 16", "TypeScript", "Canvas Image Sequence", "Framer Motion", "Tailwind CSS v4", "Vercel"],
     demoUrl: "https://portfolio-naufal-angkasah.vercel.app/",
+    repoUrl: "https://github.com/naufal-angkasah/Portfolio-Naufal-Angkasah",
+    statusBadge: "Live Production",
     screenshot: "/projects/screenshots/portfolio-naufal.jpg",
     visuals: [
       { icon: "🌊", gradient: "linear-gradient(135deg, #031226 0%, #08284d 50%, #0c4a6e 100%)" },

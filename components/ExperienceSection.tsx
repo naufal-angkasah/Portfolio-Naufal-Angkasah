@@ -11,6 +11,16 @@ export default function ExperienceSection() {
 
   const experiences = [
     {
+      role: "Lead Full-Stack & AI Systems Developer",
+      company: "Outlook Universe (OUNERS)",
+      period: language === "id" ? "Agustus 2026 - Sekarang" : "August 2026 - Present",
+      location: "Semarang / Remote",
+      desc:
+        language === "id"
+          ? "Memimpin arsitektur dan deployment produk SaaS & enterprise: OUNERS AI (Multi-Tenant AI Agent, Omnichannel CRM, RAG pgvector & OpenAI Realtime Voice), Karsatigo (Laravel 13 E-Commerce & Biteship), Bylumenia Booking (Next.js + Prisma/Neon), Wimala Land Cluster & PDAM AI Vision, serta Semarang Survival Guide PWA."
+          : "Leading architecture and production delivery of SaaS & enterprise products: OUNERS AI (Multi-Tenant AI Agent, Omnichannel CRM, pgvector RAG & OpenAI Realtime Voice), Karsatigo (Laravel 13 E-Commerce & Biteship), Bylumenia Booking (Next.js + Prisma/Neon), Wimala Land Cluster & PDAM AI Vision, and Semarang Survival Guide PWA.",
+    },
+    {
       role: "AI Agent & Data Analysis Program (Score: 87.15/100)",
       company: "IBM SkillsBuild x Hacktiv8",
       period: language === "id" ? "Juli 2026" : "July 2026",
@@ -27,8 +37,8 @@ export default function ExperienceSection() {
       location: "Tangerang",
       desc:
         language === "id"
-          ? "Peneliti cybersecurity di Security Operations Center (SOC). Threat monitoring, pemrosesan data, bantuan pengembangan web, konfigurasi server lab SOC. Tools: Linux, Wazuh, Zabbix, Redis, Iris, Honeypot, Splunk, Tguard."
-          : "Cybersecurity researcher in the Security Operations Center (SOC). Threat monitoring, data processing, web development assistance, SOC lab server configuration. Tools: Linux, Wazuh, Zabbix, Redis, Iris, Honeypot, Splunk, Tguard.",
+          ? "Peneliti cybersecurity di Security Operations Center (SOC). Threat monitoring, pengembangan Multi-Campus SOC Alert Dashboard (Next.js, Prisma, PostgreSQL, ClickHouse), pemrosesan data, dan konfigurasi server lab SOC. Tools: Linux, Wazuh, Zabbix, Redis, Iris, Honeypot, Splunk, Tguard."
+          : "Cybersecurity researcher in the Security Operations Center (SOC). Threat monitoring, Multi-Campus SOC Alert Dashboard development (Next.js, Prisma, PostgreSQL, ClickHouse), data processing, and SOC lab server configuration. Tools: Linux, Wazuh, Zabbix, Redis, Iris, Honeypot, Splunk, Tguard.",
     },
     {
       role: "Coding Teacher",

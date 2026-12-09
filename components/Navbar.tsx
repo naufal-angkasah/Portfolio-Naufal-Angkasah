@@ -7,22 +7,22 @@ import { useLanguage } from "@/context/LanguageContext";
 const navLabels = {
   id: [
     { label: "Home", id: "home" },
+    { label: "Proyek", id: "projects" },
     { label: "Tentang", id: "about" },
     { label: "Keahlian", id: "skills" },
-    { label: "Cara Kerja", id: "how-i-work" },
-    { label: "Proyek", id: "projects" },
-    { label: "Sertifikat", id: "certificates" },
     { label: "Pengalaman", id: "experience" },
+    { label: "Sertifikat", id: "certificates" },
+    { label: "Cara Kerja", id: "how-i-work" },
     { label: "Kontak", id: "contact" },
   ],
   en: [
     { label: "Home", id: "home" },
+    { label: "Projects", id: "projects" },
     { label: "About", id: "about" },
     { label: "Skills", id: "skills" },
-    { label: "How I Work", id: "how-i-work" },
-    { label: "Projects", id: "projects" },
-    { label: "Certificates", id: "certificates" },
     { label: "Experience", id: "experience" },
+    { label: "Certificates", id: "certificates" },
+    { label: "How I Work", id: "how-i-work" },
     { label: "Contact", id: "contact" },
   ],
 };
@@ -41,7 +41,7 @@ export default function Navbar() {
 
   // Scroll spy
   useEffect(() => {
-    const ids = ["home", "about", "skills", "how-i-work", "projects", "certificates", "experience", "contact"];
+    const ids = ["home", "projects", "about", "skills", "experience", "certificates", "how-i-work", "contact"];
 
     const observer = new IntersectionObserver(
       (entries) => {
